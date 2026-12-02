@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дерево продуктовых сбоев</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #faf9f5;
+    --surface: #f0eee6;
+    --text: #282a23;
+    --muted: #5d6255;
+    --rule: #d7d8ce;
+    --link: #24583b;
+    --notice: #814509;
+    --column-gap: 1.5rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1e231e;
+      --surface: #2a322a;
+      --text: #efefe8;
+      --muted: #bbc4b5;
+      --rule: #464f45;
+      --link: #9fcca8;
+      --notice: #f4c18a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font: 1rem/1.55 system-ui, sans-serif;
+  }
+  main {
+    width: min(100%, 75rem);
+    margin: 0 auto;
+    padding: 1.8rem clamp(0.85rem, 3vw, 2.75rem) 3.5rem;
+  }
+  h1 {
+    margin: 0.2rem 0 0.6rem;
+    font-size: clamp(1.85rem, 4vw, 3.1rem);
+    line-height: 1.1;
+    font-weight: 650;
+    letter-spacing: -0.04em;
+  }
+  p { margin: 0; }
+  a { color: var(--link); text-underline-offset: 0.18em; }
+  summary { cursor: pointer; }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+  .review-small { color: var(--muted); font-size: 0.84rem; }
+  .review-links, .review-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .review-nav {
+    padding: 0.8rem 0;
+    margin-top: 1.2rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.9rem;
+  }
+  .review-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1.08fr);
+    gap: var(--column-gap);
+    align-items: start;
+  }
+  .review-column-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0.7rem 1rem;
+    background: var(--surface);
+    border-block: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+  .review-branch { border-bottom: 1px solid var(--rule); scroll-margin-top: 3rem; }
+  .review-branch > summary, .review-leaf > summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    list-style: none;
+    padding: 0.65rem 0.6rem;
+  }
+  .review-branch > summary:hover, .review-leaf > summary:hover, .review-row:hover {
+    background: var(--surface);
+  }
+  .review-branch > summary { font-weight: 650; }
+  .review-leaf > summary { font-weight: 600; padding-block: 0.44rem; }
+  summary .review-small { font-weight: 400; }
+  .review-branch > summary .review-small,
+  .review-leaf > summary .review-small { margin-inline-start: auto; }
+  summary::-webkit-details-marker { display: none; }
+  .review-branch > summary::before, .review-leaf > summary::before {
+    flex: 0 0 0.8rem;
+    color: var(--muted);
+    content: "▸";
+  }
+  .review-branch[open] > summary::before, .review-leaf[open] > summary::before {
+    content: "▾";
+  }
+  .review-branch-body { padding: 0 0 0.55rem 0.9rem; }
+  .review-leaf { border-inline-start: 1px solid var(--rule); }
+  .review-definition {
+    padding: 0.18rem 1rem 0.5rem 1.7rem;
+    max-width: 65rem;
+    color: var(--muted);
+    font-size: 0.89rem;
+  }
+  .review-case > summary { list-style: none; }
+  .review-row {
+    padding: 0.72rem 1rem;
+    border-top: 1px solid var(--rule);
+    overflow-wrap: anywhere;
+  }
+  .review-subject { min-width: 0; }
+  .review-subject > span { display: block; }
+  .review-case-name { font-weight: 650; }
+  .review-case-name::before {
+    content: "+";
+    display: inline-block;
+    width: 1rem;
+    color: var(--link);
+  }
+  .review-case[open] .review-case-name::before { content: "−"; }
+  .review-subject .review-small, .review-flag { padding-inline-start: 1rem; }
+  .review-flag {
+    margin-top: 0.18rem;
+    color: var(--notice);
+    font-size: 0.83rem;
+  }
+  .review-case-details {
+    background: var(--surface);
+    border-inline-start: 2px solid var(--link);
+    padding: 0.7rem 1rem;
+    margin: 0 1rem 0.5rem;
+    font-size: 0.9rem;
+  }
+  .review-case-details p + p, .review-note p + p { margin-top: 0.45rem; }
+  .review-cell-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (max-width: 680px) {
+    .review-column-head { display: none; }
+    .review-row { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+    .review-branch-body { padding-inline-start: 0.48rem; }
+    .review-branch > summary, .review-leaf > summary { flex-wrap: wrap; }
+    .review-branch > summary .review-small, .review-leaf > summary .review-small {
+      margin-inline-start: 1.45rem;
+    }
+    .review-cell-label {
+      display: block;
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+  }
+
+  .review-source-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.8rem;
+    color: var(--muted);
+    font-size: 0.84rem;
+    overflow-wrap: anywhere;
+  }
+  .review-branch-sources { padding: 0.1rem 1rem 0.48rem 0.6rem; }
+  .review-leaf-sources { padding: 0 1rem 0.55rem 1.7rem; }
+  .review-theories { margin-top: 1.85rem; }
+  .review-theories, .review-theory { scroll-margin-top: 3.5rem; }
+  .review-theories h2 { margin: 0 0 0.85rem; }
+  .review-theory {
+    padding: 0.78rem 0.85rem 0.95rem;
+    border-top: 1px solid var(--rule);
+  }
+  .review-theory h3 { margin: 0 0 0.15rem; font-size: 1.07rem; }
+  .review-theory p + p { margin-top: 0.3rem; }
+  .review-theory:target {
+    border-inline-start: 2px solid var(--link);
+    background: var(--surface);
+  }
+</style>
+</head>
+<body>
+<main id="failure-review">
+  <header class="review-header">
+    <p class="review-small">23 ноября 2026 · Сетка v001</p>
+    <h1>Дерево продуктовых сбоев</h1>
+    <p class="review-links">
+      <a href="2026-11-23__product-failure-classification__v001.md">Сетка и источники</a>
+      <a href="2026-11-23__product-failure-cases__v001.md">Таблица и происхождение кейсов</a>
+    </p>
+  </header>
+  <nav class="review-nav" aria-label="Ветки">
+    <a href="#candidate">Кандидаты</a>
+    <a href="#theories">Теории и практики</a>
+    <a href="#model">Модель задачи</a>
+    <a href="#choose">Выбор действия</a>
+    <a href="#change">Изменение рабочего состояния</a>
+    <a href="#result">Понимание результата</a>
+    <a href="#handoff">Передача работы</a>
+  </nav>
+  <div class="review-column-head review-columns" aria-hidden="true">
+    <span>Ветка и кейс</span><span>Что осталось человеку</span><span>Рабочий вариант</span>
+  </div>
+  <details class="review-branch" id="candidate" open>
+  <summary><span>Кандидаты на новые классы</span><span class="review-small">2 ветки</span></summary>
+  <div class="review-branch-body">
+    <p class="review-source-row review-branch-sources"><span class="review-small">Смежные рамки</span> <a href="#theory-iso">Контекст использования</a> <a href="#theory-cassm">Навязанные понятия</a></p>
+    <details class="review-leaf" open>
+  <summary><span class="review-leaf-title">Режим остался от прежнего контекста</span><span class="review-small">2 кейса</span></summary>
+  <p class="review-definition">Обстановка изменилась. Для нужного действия человек вынужден заново согласовать выбранную зону, магазин или режим с текущей задачей.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Смежный принцип</span> <a href="#theory-iso">Контекст использования</a></p>
+  <details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Moovit · P09</span><span class="review-small">Кейс автора</span><span class="review-flag">Название приложения по памяти</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>Точка уже у новой остановки. Человек выясняет, что поиск идёт по старому городу, и меняет зону.</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>Идея.</strong> Предложить смену зоны по текущему месту, сохранив ручной выбор для планирования.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Найти следующий автобус после переезда.</p>
+
+    <p><strong>Для ревью.</strong> Воспоминание автора. Название приложения по памяти. <strong>Сравнить с T10.</strong> Случай также читается как обрыв рабочего пути. Отдельную ветку стоит проверить на втором примере, где ручную работу порождает именно смена контекста.</p>
+    <p class="review-links"><a href="2026-11-20__p09-moovit-city-post-draft__v002.md">Источник кейса</a></p>
+  </div>
+</details>
+<details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Остатки в приложении IKEA</span><span class="review-small">Документированный механизм</span><span class="review-flag">Сверить реакцию на переезд</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>Наличие относится к выбранному магазину. Если по-прежнему выбран предыдущий магазин, человек получает данные про него.</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>Идея.</strong> Назвать магазин рядом с остатками и предложить переключиться при смене места. Оставить ручной выбор.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Проверить наличие товара в магазине, куда человек уже приехал.</p>
+
+    <p><strong>Для ревью.</strong> Документация подтверждает правило выбранного магазина и ручную смену. Сцену после переезда и наличие подсказки предстоит воспроизвести.</p>
+    <p class="review-links"><a href="https://www.ikea.com/nl/en/customer-service/knowledge/articles/7989c713-e96c-4b78-9f16-bbg6f7bf42f7.html">Источник кейса</a></p>
+  </div>
+</details>
+</details>
+<details class="review-leaf" open>
+  <summary><span class="review-leaf-title">Для текущей задачи требуют подтверждение другой</span><span class="review-small">2 кейса</span></summary>
+  <p class="review-definition">Человек хочет выполнить ограниченный шаг, а обязательное заверение относится к более широкой или последующей операции.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Смежный принцип</span> <a href="#theory-cassm">Навязанные системой понятия</a></p>
+  <details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Подтверждение состава · P11</span><span class="review-small">Свой проект</span><span class="review-flag">Подтверждение относится ко всей установке</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>Ранняя версия просит подтвердить весь состав. Человек должен ответить на вопрос о всей установке ради расчёта её части.</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>В проекте.</strong> Считать показанный состав. Отдельное подтверждение полноты убрали.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Посчитать только выбранную часть схемы.</p>
+
+    <p><strong>Для ревью.</strong> Свой проект. Эпизод F06. <strong>Сверить название ветки.</strong> Пока здесь разделены два случая: ещё нет точных данных и подтверждение не нужно для этой задачи. Сравнить их на бытовых примерах.</p>
+    <p class="review-links"><a href="briefs/P11-confirmation-with-a-purpose.md#отдельный-эпизод-из-калькулятора">Источник кейса</a></p>
+  </div>
+</details>
+<details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Предпросмотр изменений в AWS CloudFormation</span><span class="review-small">Пограничный аналог</span><span class="review-flag">Учесть смысл предупреждения</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>Для шаблона с IAM при создании списка будущих изменений просят подтвердить, что CloudFormation может создать ресурсы IAM. Применение списка — отдельный шаг.</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>Учебная пара.</strong> В режиме, из которого нельзя применить изменения, дать посмотреть последствия. Подтверждение относится к последующему применению.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Увидеть последствия изменения инфраструктуры до применения.</p>
+
+    <p><strong>Для ревью.</strong> В AWS список впоследствии можно исполнить. Предупреждение на этапе подготовки может быть оправдано. Пример позволяет сравнить исполняемый план и просмотр без права применения.</p>
+    <p class="review-links"><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets-create.html">Источник кейса</a><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html">Просмотр и применение</a></p>
+  </div>
+</details>
+</details></div>
+</details>
+  <details class="review-branch" id="model" open>
+  <summary><span>Модель задачи</span><span class="review-small">1 из 3 с кейсами</span></summary>
+  <div class="review-branch-body">
+    <p class="review-source-row review-branch-sources"><span class="review-small">Основание ветки</span> <a href="#theory-cassm">CASSM</a></p>
+    <details class="review-leaf">
+  <summary><span class="review-leaf-title">В системе нет рабочего объекта.</span><span class="review-small">Без кейса</span></summary>
+  <p class="review-definition">Человек хочет собрать, сравнить или изменить целое, а система хранит только его части. Рабочая пара даёт возможность выполнить нужную операцию с целым.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-cassm">Рабочее понятие отсутствует в системе</a></p>
+
+</details>
+<details class="review-leaf">
+  <summary><span class="review-leaf-title">В модели нет связи, нужной для задачи.</span><span class="review-small">Без кейса</span></summary>
+  <p class="review-definition">По отдельности объекты можно указать, а их принадлежность, состав или зависимость нельзя задать. Человек ведёт связь отдельно. Если связь уже выражена в системе и её трудно увидеть перед изменением, см. ветку про изменение.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-cassm">Расхождение в связях между объектами</a></p>
+
+</details>
+<details class="review-leaf" open>
+  <summary><span class="review-leaf-title">Для выполнения задачи приходится переводить рабочие сведения во внутренние параметры.</span><span class="review-small">1 кейс</span></summary>
+  <p class="review-definition">Исходные сведения есть, и задача выполнима после перевода. Рабочая пара принимает те сведения, с которыми человек приходит, и сама получает параметры операции.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-cassm">Система требует собственные понятия</a></p>
+  <details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Линии и приборы · P01</span><span class="review-small">Прямое совпадение</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>Перевести список приборов в числа и повторить это после замены.</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>В проекте.</strong> Собрать линии и приборы. Приложение получает из состава входы расчёта.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Посчитать состав линий и посмотреть эффект замены прибора.</p>
+
+    <p><strong>Для ревью.</strong> Свой проект. Форма с готовыми числами — вариант для сравнения. Сравнить с P04. Здесь сведения есть в другой форме. В P04 специалист ещё не знает, какую модель выберут.</p>
+    <p class="review-links"><a href="briefs/P01-rules-to-working-model.md">Источник кейса</a></p>
+  </div>
+</details>
+</details></div>
+</details>
+  <details class="review-branch" id="choose" open>
+  <summary><span>Выбор действия</span><span class="review-small">3 из 4 с кейсами</span></summary>
+  <div class="review-branch-body">
+    <p class="review-source-row review-branch-sources"><span class="review-small">Основания ветки</span> <a href="#theory-norman">Цикл действия Нормана</a> <a href="#theory-cds">Когнитивные измерения</a></p>
+    <details class="review-leaf">
+  <summary><span class="review-leaf-title">Нужное действие трудно обнаружить.</span><span class="review-small">Без кейса</span></summary>
+  <p class="review-definition">Человек знает, что сделать, и действие существует. Рабочая пара позволяет заметить его в том месте, где оно нужно.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-norman">Разрыв исполнения · найти действие</a></p>
+
+</details>
+<details class="review-leaf" open>
+  <summary><span class="review-leaf-title">Действия видны, но трудно связать их с намерением.</span><span class="review-small">1 кейс</span></summary>
+  <p class="review-definition">Человек видит несколько команд и вынужден узнавать их смысл. Рабочая пара позволяет выбрать по знакомому объекту, имеющимся данным или ожидаемому эффекту.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-norman">Разрыв исполнения · связать намерение с командой</a></p>
+  <details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Калькулятор · F09</span><span class="review-small">Прямое совпадение</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>Имея число в ваттах, догадаться выбрать «По ПУЭ».</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>В проекте.</strong> Выбрать «По потреблению» и ввести число в ваттах.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Добавить кофеварку, зная её мощность.</p>
+
+    <p><strong>Для ревью.</strong> Свой проект. Эпизод F09 конкретизирует исходную находку F11. Для аналога искать ситуацию, где нужные данные известны, а действие названо внутренним методом.</p>
+    <p class="review-links"><a href="2026-10-29__leakage-calculator-findings__v001.md#f09-название-действия-должно-помогать-найти-путь-от-известных-данных">Источник кейса</a></p>
+  </div>
+</details>
+</details>
+<details class="review-leaf" open>
+  <summary><span class="review-leaf-title">Альтернативы есть, но трудно оценить разницу.</span><span class="review-small">1 кейс</span></summary>
+  <p class="review-definition">Каждый вариант доступен, а для решения нужно свести их параметры. В рабочей паре видны различия, которые важны для выбора.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-cds">Видимость и сопоставимость вариантов</a></p>
+  <details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Платная дорога · P03</span><span class="review-small">Прямое совпадение</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>Система нашла быстрый маршрут. Человек сам выясняет, сколько даст объезд и сколько стоит экономия времени.</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>Учебная пара.</strong> Показать платный и бесплатный маршруты рядом с временем и ценой.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Решить, стоит ли выигрыш во времени доплаты.</p>
+
+    <p><strong>Для ревью.</strong> Условный навигатор. Сохранить право выбора в обоих случаях. Для человека с жёстким запретом на платные дороги альтернативы меняются.</p>
+    <p class="review-links"><a href="briefs/P03-automation-and-control.md">Источник кейса</a></p>
+  </div>
+</details>
+</details>
+<details class="review-leaf" open>
+  <summary><span class="review-leaf-title">Решение требуют раньше, чем есть основания его принять.</span><span class="review-small">1 кейс</span></summary>
+  <p class="review-definition">Можно было бы начать работу или собрать сведения до выбора, но порядок интерфейса этого не позволяет. В рабочей паре человек может отложить выбор или начать с обоснованной предварительной оценки.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-cds">Преждевременное обязательство</a></p>
+  <details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Мощность прибора · P04</span><span class="review-small">Условное совпадение</span><span class="review-flag">Уточнить, к чему принуждает поле</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>Добыть или придумать точную мощность ради первой оценки.</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>В проекте.</strong> Начать с типового профиля там, где мощность в пределах диапазона не меняет оценку.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Прикинуть ток утечки до выбора модели прибора.</p>
+    <p><strong>Место в сетке.</strong> Подходит для случая, где заполнение фактически требует выбрать модель раньше времени. Если точное значение неизвестно и не выбирается пользователем, стоит уточнить границу класса.</p>
+    <p><strong>Для ревью.</strong> Свой проект. В исправной версии сохранить условие применимости. У других приборов точная мощность может менять результат.</p>
+    <p class="review-links"><a href="briefs/P04-data-not-known-yet.md">Источник кейса</a></p>
+  </div>
+</details>
+</details></div>
+</details>
+  <details class="review-branch" id="change" open>
+  <summary><span>Изменение рабочего состояния</span><span class="review-small">2 из 4 с кейсами</span></summary>
+  <div class="review-branch-body">
+    <p class="review-source-row review-branch-sources"><span class="review-small">Основания ветки</span> <a href="#theory-cds">Когнитивные измерения</a> <a href="#theory-cassm">CASSM</a></p>
+    <details class="review-leaf">
+  <summary><span class="review-leaf-title">Одна смысловая правка требует повторить действие много раз.</span><span class="review-small">Без кейса</span></summary>
+  <p class="review-definition">Работа заключается в одном изменении набора, а человек выполняет его по элементам. Рабочая пара позволяет адресовать тот же набор одним действием.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-cds">Сопротивление правке · повтор действий</a></p>
+
+</details>
+<details class="review-leaf">
+  <summary><span class="review-leaf-title">Правка сделана, но её последствия приходится исправлять вручную.</span><span class="review-small">Без кейса</span></summary>
+  <p class="review-definition">Основное действие уже состоялось, дальше человек чинит затронутые ссылки, итоги или расположение. Рабочая пара сохраняет согласованность зависимых частей.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-cds">Сопротивление правке · восстановление согласованности</a></p>
+
+</details>
+<details class="review-leaf" open>
+  <summary><span class="review-leaf-title">До применения изменения не видны важные зависимости.</span><span class="review-small">1 кейс</span></summary>
+  <p class="review-definition">Система хранит или может получить связи. Чтобы понять возможные последствия, человек восстанавливает их отдельно. Рабочая пара показывает то, что затронет правка, до применения.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-cds">Скрытые зависимости</a></p>
+  <details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Глобальный балансировщик</span><span class="review-small">Условное совпадение</span><span class="review-flag">Сверить наличие связей</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>Diff показывает записи. Дежурный сам связывает их с приложениями и площадками.</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>Идея.</strong> Если связи известны системе, показать по приложениям, где после изменения останется резерв.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Понять, какие приложения потеряют резерв при выводе ЦОДа.</p>
+    <p><strong>Место в сетке.</strong> Скрытая зависимость, если система уже располагает связью записи с приложением. Отсутствующая связь в модели, если от системы ещё предстоит получить эти данные.</p>
+    <p><strong>Для ревью.</strong> Сценарий из обсуждения с автором. Конкретное изменение предстоит восстановить. <strong>Найти источник связей.</strong> Установить, какие связи реально доступны системе. Если часть сведений приходится добывать снаружи, это меняет пару и может уточнить ветку.</p>
+    <p class="review-links"><a href="briefs/P06-mcp-and-ui.md">Источник кейса</a></p>
+  </div>
+</details>
+</details>
+<details class="review-leaf" open>
+  <summary><span class="review-leaf-title">Проба сразу меняет рабочее состояние.</span><span class="review-small">1 кейс</span></summary>
+  <p class="review-definition">Человек хочет примерить вариант, а система уже учитывает его в общем результате. Рабочая пара удерживает пробу отдельно до явного решения.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-cds">Возможность пробного действия</a></p>
+  <details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Черновик прибора · P10</span><span class="review-small">Условное совпадение</span><span class="review-flag">Сверить внесение в состав</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>В открытом редакторе приходится выяснять, к какому составу относится общий итог.</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>В проекте.</strong> Вклад черновика показан отдельно. Итог меняется после добавления или сохранения.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Примерить новый прибор и сохранить или отменить пробу.</p>
+    <p><strong>Место в сетке.</strong> Этот класс подходит, если проба уже меняет общий итог. Когда состав не меняется и непонятно только, к чему относится число, затруднение стоит искать в ветке понимания результата.</p>
+    <p><strong>Для ревью.</strong> Свой проект. Сбойная сторона — реконструкция риска при выборе поведения авторасчёта. <strong>Уточнить границу.</strong> Здесь вопрос о моменте применения. Соседняя ветка про действие, которое доступно в неподходящий момент, ищет другой сбой.</p>
+    <p class="review-links"><a href="briefs/P10-beyond-the-mockup.md">Источник кейса</a></p>
+  </div>
+</details>
+</details></div>
+</details>
+  <details class="review-branch" id="result" open>
+  <summary><span>Понимание результата</span><span class="review-small">2 из 5 с кейсами</span></summary>
+  <div class="review-branch-body">
+    <p class="review-source-row review-branch-sources"><span class="review-small">Основания ветки</span> <a href="#theory-norman">Цикл действия Нормана</a> <a href="#theory-cds">Когнитивные измерения</a></p>
+    <details class="review-leaf">
+  <summary><span class="review-leaf-title">Не видно, сработало ли действие.</span><span class="review-small">Без кейса</span></summary>
+  <p class="review-definition">После команды человек вынужден повторить её или проверить состояние другим способом. Рабочая пара даёт различимый сигнал о том, что произошло.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-norman">Разрыв оценки · воспринять состояние</a></p>
+
+</details>
+<details class="review-leaf">
+  <summary><span class="review-leaf-title">Видно, что шаг выполнен, а достигнута ли цель — непонятно.</span><span class="review-small">Без кейса</span></summary>
+  <p class="review-definition">Статус верен для операции, например приёма заявки. Человеку важно другое состояние, например подтверждение записи. В рабочей паре эти состояния различимы.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-norman">Разрыв оценки · сопоставить результат с целью</a></p>
+
+</details>
+<details class="review-leaf" open>
+  <summary><span class="review-leaf-title">Одинаковый итог скрывает разные состояния.</span><span class="review-small">1 кейс</span></summary>
+  <p class="review-definition">Один сигнал может означать «подтверждён ноль» или «значение ещё неизвестно». Рабочая пара показывает различие именно там, где по сигналу принимают решение.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-norman">Разрыв оценки · истолковать состояние</a></p>
+  <details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Ноль продаж · P08</span><span class="review-small">Прямое совпадение</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>Сводка показала ноль. Руководитель выясняет, были ли продажи или магазин ещё не отчитался.</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>Учебная пара.</strong> Обозначить ожидаемые данные отдельно. Ноль показывать для полученного отчёта с нулём.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Понять, почему у магазина упали продажи.</p>
+
+    <p><strong>Для ревью.</strong> Условный отчёт. Реальное правило калькулятора F16 можно использовать как соседний случай. Не приписывать ему исторический сбой с подстановкой нуля.</p>
+    <p class="review-links"><a href="briefs/P08-empty-and-zero.md">Источник кейса</a></p>
+  </div>
+</details>
+</details>
+<details class="review-leaf">
+  <summary><span class="review-leaf-title">Промежуточный результат можно проверить слишком поздно.</span><span class="review-small">Без кейса</span></summary>
+  <p class="review-definition">До последнего шага приходится продолжать работу вслепую. Рабочая пара даёт проверяемый промежуточный результат в момент, когда его ещё можно использовать.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-cds">Проверка результата по ходу работы</a></p>
+
+</details>
+<details class="review-leaf" open>
+  <summary><span class="review-leaf-title">Ответ приходится вычислять из представленных данных.</span><span class="review-small">1 кейс</span></summary>
+  <p class="review-definition">Все исходные сведения доступны, а человек сам сопоставляет или считает их, чтобы ответить на свой вопрос. Рабочая пара показывает вывод и оставляет способ проверить, как он получен.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-cds">Трудные умственные операции</a></p>
+  <details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Склад комплектов · P02</span><span class="review-small">Прямое совпадение</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>Свести остатки столов и стульев с составом набора.</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>Учебная пара.</strong> Показать число комплектов и деталь, которой не хватит на следующий.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Узнать, сколько комплектов можно продать.</p>
+
+    <p><strong>Для ревью.</strong> Учебная арифметика из редакторской версии P02. Сохранить одинаковые остатки и состав в обеих сценах. Один экран с двумя списками всё ещё оставляет вычисление человеку.</p>
+    <p class="review-links"><a href="authored/2026-11-18__p02-pain-first__v003.md">Источник кейса</a></p>
+  </div>
+</details>
+</details></div>
+</details>
+  <details class="review-branch" id="handoff" open>
+  <summary><span>Передача работы</span><span class="review-small">2 из 3 с кейсами</span></summary>
+  <div class="review-branch-body">
+    <p class="review-source-row review-branch-sources"><span class="review-small">Основание ветки</span> <a href="#theory-blueprint">Service blueprinting</a></p>
+    <details class="review-leaf" open>
+  <summary><span class="review-leaf-title">Следующему участнику трудно найти переданный результат.</span><span class="review-small">1 кейс</span></summary>
+  <p class="review-definition">Результат уже доступен, если до него добраться. Рабочая пара даёт получателю понятный путь к присланному объекту.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-blueprint">Переход к действию получателя</a></p>
+  <details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Spotify · P07</span><span class="review-small">Прямое совпадение</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>Уведомление открыло главный экран Spotify. Получатель уточнил у отправителя, где искать трек.</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>Идеи автора.</strong> Открывать нужный чат по уведомлению. Собрать присланные треки в «Shared with you» на главном экране.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Послушать присланную песню.</p>
+
+    <p><strong>Наблюдение автора.</strong> Ссылка на трек оказалась в сообщении в чате с отправителем.</p>
+    <p class="review-links"><a href="authored/2026-11-23_P07-spotify.md">Авторский текст</a></p>
+  </div>
+</details>
+</details>
+<details class="review-leaf" open>
+  <summary><span class="review-leaf-title">Результат найден, но получателю не хватает условия для продолжения.</span><span class="review-small">1 кейс</span></summary>
+  <p class="review-definition">Для работы не хватает доступа, данных или решения, которое должен предоставить другой участник. Рабочая пара показывает этот разрыв в момент, когда недостающее ещё можно передать с соблюдением ограничений.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-blueprint">Зависимость следующего шага от другого участника</a></p>
+  <details class="review-case">
+  <summary class="review-row review-columns">
+    <span class="review-subject"><span class="review-case-name">Google Drive</span><span class="review-small">Прямое совпадение</span><span class="review-flag">Сохранить ограничения доступа</span></span>
+    <span><span class="review-cell-label">Что осталось человеку</span>Ссылка дошла. Коллега запрашивает доступ и ждёт ответа.</span>
+    <span><span class="review-cell-label">Рабочий вариант</span><strong>Идея.</strong> При отправке видны права адресата. Доступ можно выдать, если у отправителя есть такое право.</span>
+  </summary>
+  <div class="review-case-details">
+    <p><strong>Задача.</strong> Открыть присланный документ.</p>
+
+    <p><strong>Для ревью.</strong> Пример из первой версии P07 в коммите `d0a44f0`. <strong>Сверить права.</strong> Сохранить ограничения доступа. Уточнить, вправе ли отправитель дать доступ именно этому адресату.</p>
+    <p class="review-links"><a href="https://support.google.com/drive/answer/7166529?hl=en">Источник кейса</a></p>
+  </div>
+</details>
+</details>
+<details class="review-leaf">
+  <summary><span class="review-leaf-title">После передачи никто явно не отвечает за следующий шаг.</span><span class="review-small">Без кейса</span></summary>
+  <p class="review-definition">Участники по отдельности завершили свои действия, а продолжение зависло. Рабочая пара делает понятным, кто получил работу и кому действовать дальше.</p>
+  <p class="review-source-row review-leaf-sources"><span class="review-small">Основание</span> <a href="#theory-blueprint">Роли и переход ответственности</a></p>
+
+</details></div>
+</details>
+  <details class="review-branch review-note" id="conditions">
+    <summary><span>Условия использования</span></summary>
+    <div class="review-branch-body">
+    <p class="review-source-row review-branch-sources"><span class="review-small">Рамки для проверки</span> <a href="#theory-ergonomics">Эргономика IEA</a> <a href="#theory-iso">ISO 9241-11</a> <a href="#theory-wcag">WCAG 2.2</a></p>
+    <p>Для каждой ветки можно посмотреть, изменится ли затруднение при другой роли, на другом устройстве, при другом способе ввода или в условиях нагрузки.</p></div>
+  </details>
+  <details class="review-branch review-note">
+    <summary><span>Пока без пары</span><span class="review-small">P05, P06, P12</span></summary>
+    <div class="review-branch-body">
+      <p><a href="briefs/P05-prototype-question.md">P05 · New Coke</a> — вопрос к исследовательским сигналам перед заменой продукта.</p>
+      <p><a href="briefs/P06-mcp-and-ui.md">P06 · MCP и UI</a> — одна задача через диалог и интерфейс при одинаковых исходных данных.</p>
+      <p><a href="briefs/P12-release-and-evidence.md">P12 · После выпуска</a> — эпизод самостоятельной работы после получения результата.</p>
+    </div>
+  </details>
+  <section id="theories" class="review-theories" aria-labelledby="theories-title">
+    <h2 id="theories-title">Теории и практики</h2>
+    <article class="review-theory" id="theory-norman">
+      <h3>Цикл действия Нормана</h3>
+      <p class="review-small">Основание классов</p>
+      <p>Разрыв исполнения возникает, когда человеку трудно связать намерение с доступным действием. Разрыв оценки — когда трудно понять состояние системы и сопоставить его со своей целью.</p>
+      <p class="review-source-row"><a href="https://kawilliams.github.io/teaching/hci/papers/the-design-of-everyday-things-norman.pdf#page=53">The Design of Everyday Things, глава 2</a></p>
+      <p class="review-source-row"><span class="review-small">Связанные ветки</span> <a href="#choose">Выбор действия</a> <a href="#result">Понимание результата</a></p>
+    </article>
+    <article class="review-theory" id="theory-cassm">
+      <h3>CASSM</h3>
+      <p class="review-small">Основание классов</p>
+      <p>Сравнивает объекты и связи, которыми оперирует человек, с тем, что представляет система. Помогает замечать отсутствующий рабочий объект, навязанные системой понятия и расхождения в структуре задачи.</p>
+      <p class="review-source-row"><a href="https://discovery.ucl.ac.uk/id/eprint/5099/1/5099.pdf#page=4">Blandford и соавторы, CASSM</a> <a href="https://discovery.ucl.ac.uk/id/eprint/5099/1/5099.pdf#page=14">Разбор изменения диаграммы</a></p>
+      <p class="review-source-row"><span class="review-small">Связанные ветки</span> <a href="#model">Модель задачи</a> <a href="#change">Изменение рабочего состояния</a> <a href="#candidate">Кандидат про подтверждение</a></p>
+    </article>
+    <article class="review-theory" id="theory-cds">
+      <h3>Когнитивные измерения</h3>
+      <p class="review-small">Основание классов</p>
+      <p>Описывают свойства представления информации, важные для конкретной работы. Здесь нужны видимость и сопоставимость, преждевременный выбор, сопротивление правкам, скрытые зависимости, пробные действия, промежуточная оценка и умственные операции.</p>
+      <p class="review-source-row"><a href="https://www.cl.cam.ac.uk/~afb21/publications/BlackwellGreen-CDsChapter.pdf">Blackwell и Green, Cognitive Dimensions of Notations</a></p>
+      <p class="review-source-row"><span class="review-small">Связанные ветки</span> <a href="#choose">Выбор действия</a> <a href="#change">Изменение рабочего состояния</a> <a href="#result">Понимание результата</a></p>
+    </article>
+    <article class="review-theory" id="theory-blueprint">
+      <h3>Service blueprinting</h3>
+      <p class="review-small">Основание классов</p>
+      <p>Показывает, как шаги клиента связаны с работой сотрудников и внутренних процессов. Из этих связей выводим вопросы о доставке результата, готовности к следующему шагу и ответственности за него.</p>
+      <p class="review-source-row"><a href="https://csl.wpcarey.asu.edu/service-blueprinting-a-practical-technique-for-service-innovation">Bitner, Ostrom и Morgan, Service Blueprinting</a></p>
+      <p class="review-source-row"><span class="review-small">Связанные ветки</span> <a href="#handoff">Передача работы</a></p>
+    </article>
+    <article class="review-theory" id="theory-ergonomics">
+      <h3>Эргономика · IEA</h3>
+      <p class="review-small">Условия использования</p>
+      <p>Учитывает физические, когнитивные и организационные стороны работы. Для каждой ветки можно проверить, как на доступность действия влияют среда, нагрузка или распределение ролей.</p>
+      <p class="review-source-row"><a href="https://iea.cc/about/what-is-ergonomics/">International Ergonomics Association</a></p>
+      <p class="review-source-row"><span class="review-small">Связанные ветки</span> <a href="#conditions">Условия использования</a></p>
+    </article>
+    <article class="review-theory" id="theory-wcag">
+      <h3>WCAG 2.2</h3>
+      <p class="review-small">Условия использования</p>
+      <p>Даёт конкретные проверки для веба. Инструкция должна оставаться понятной при недоступности отдельного сенсорного признака. Для клавиатурного управления важна выполнимость действия с учётом исключений критерия.</p>
+      <p class="review-source-row"><a href="https://www.w3.org/TR/2023/REC-WCAG22-20231005/#sensory-characteristics">1.3.3 Сенсорные характеристики</a> <a href="https://www.w3.org/TR/2023/REC-WCAG22-20231005/#keyboard">2.1.1 Клавиатура</a></p>
+      <p class="review-source-row"><span class="review-small">Связанные ветки</span> <a href="#conditions">Условия использования</a></p>
+    </article>
+    <article class="review-theory" id="theory-iso">
+      <h3>ISO 9241-11</h3>
+      <p class="review-small">Рамка оценки</p>
+      <p>Помогает определить, для кого, с какой целью и в каких условиях оцениваем результативность, эффективность и удовлетворённость. Для Moovit это опора при формулировке контекста поездки.</p>
+      <p class="review-source-row"><a href="https://www.iso.org/standard/63500.html">ISO 9241-11:2018</a></p>
+      <p class="review-source-row"><span class="review-small">Связанные ветки</span> <a href="#conditions">Условия использования</a> <a href="#candidate">Кандидат про смену контекста</a></p>
+    </article>
+    <article class="review-theory" id="theory-uaf">
+      <h3>User Action Framework</h3>
+      <p class="review-small">Пример устройства классификации</p>
+      <p>Показывает, как описание проблемы можно уточнять по уровням иерархии. При ревью дерева помогает спросить, добавляет ли дочерний класс понятное различие к более общему.</p>
+      <p class="review-source-row"><a href="https://journals.sagepub.com/doi/10.1177/154193120004403707">Andre и соавторы, User Action Framework</a></p>
+    </article>
+  </section>
+</main>
+</body>
+</html>

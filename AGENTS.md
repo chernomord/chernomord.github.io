@@ -33,9 +33,10 @@ second use for the legacy `topics` taxonomy.
 ## Editorial work
 
 For observations, post ideas, publication planning, and author-text intake,
-read `editorial/README.md` first. It describes the current working process;
-blog governance still owns publication entities and site structure.
-The default output is a sourced writing brief. The author writes the post.
+read `editorial/README.md` first. Follow its editorial rules for short posts.
+Code-review framing, invariant checks, and formal analysis are prohibited when
+drafting or editing these texts. The default output is a working brief.
+The author writes the post unless they ask for a draft.
 Preserve submitted author prose. Texts submitted as the user's own posts may
 inform style analysis unless excluded by the user; do not treat agent drafts,
 quoted passages, or texts of unknown authorship as author-style samples.
