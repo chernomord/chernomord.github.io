@@ -1,0 +1,32 @@
+skipToContent: К содержимому
+mainNavigation: Основная навигация
+home: Главная
+notes: Заметки
+about: Обо мне
+projects: Проекты
+language: Язык
+englishLanguage: Английский
+russianLanguage: Русский
+englishHome: Главная на английском
+russianHome: Главная на русском
+toggleTheme: Переключить оформление
+publications: Публикации
+noPublications: На этом языке пока нет опубликованных материалов.
+noProjects: Пока нет опубликованных проектов.
+postsMoved: Раздел «Посты» переехал в «Заметки». Перейти в
+pagination: Навигация по страницам
+newer: Новее
+older: Старее
+pageOf: "Страница {{ .Current }} из {{ .Total }}"
+readingTime: "{{ . }} мин. чтения"
+contents: Содержание
+tags: Метки
+note: Заметка
+essay: Эссе
+case-study: Разбор
+project: Проект
+notFound: Страница не найдена
+notFoundText: Возможно, адрес изменился или страница больше недоступна.
+backHome: На главную
+aboutAuthor: Об авторе
+siteSubtitle: Наблюдения и эксперименты

@@ -1,0 +1,3 @@
+{{ $src := .Destination }}{{ $alt := .PlainText }}{{ $caption := "" }}
+{{ range .Page.Params.artifacts }}{{ if eq .src $src }}{{ $caption = .caption }}{{ end }}{{ end }}
+<figure><a href="{{ $src | safeURL }}" target="_blank" rel="noopener"><img src="{{ $src | safeURL }}" alt="{{ $alt }}" loading="lazy"></a>{{ with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>

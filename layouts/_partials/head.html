@@ -1,0 +1,31 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ $description := .Description | default .RawSummary | default .Site.Params.description | default .Site.Title }}
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+<meta name="description" content="{{ $description | plainify }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .Translations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Title }}" href="{{ .Permalink }}">{{ end }}
+{{ $isPublication := in (slice "note" "essay" "case-study") .Params.blogKind }}
+<meta property="og:type" content="{{ if $isPublication }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ $description | plainify }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:locale" content="{{ .Site.Language.Locale }}">
+{{ with .Params.cover.image }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+<meta name="twitter:card" content="{{ if .Params.cover.image }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:title" content="{{ .Title }}">
+<meta name="twitter:description" content="{{ $description | plainify }}">
+{{ with .Params.cover.image }}<meta name="twitter:image" content="{{ . | absURL }}">{{ end }}
+{{ if $isPublication }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "author" (dict "@type" "Person" "name" (.Params.author | default .Site.Params.author)) "description" $description "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "inLanguage" .Site.Language.Lang "url" .Permalink | jsonify | safeJS }}</script>
+{{ else if .IsHome }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Blog" "name" .Site.Title "description" $description "inLanguage" .Site.Language.Lang "url" .Permalink | jsonify | safeJS }}</script>
+{{ else if .IsPage }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebPage" "name" .Title "description" $description "inLanguage" .Site.Language.Lang "url" .Permalink | jsonify | safeJS }}</script>
+{{ end }}
+{{ $fonts := resources.Get "css/fonts.css" | resources.ExecuteAsTemplate "css/fonts.css" . }}
+{{ $style := slice $fonts (resources.Get "css/site.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+<script>document.documentElement.classList.add('js');try{const s=localStorage.getItem('theme');const t=s||((matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>

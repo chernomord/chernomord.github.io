@@ -1,7 +1,8 @@
 ---
 title: About
 translationKey: about
+description: "I work across product problems, domain models, and interfaces to build tools for complex rules and processes."
 ---
 
-This site is being rebuilt from scratch. The old Jekyll content has been retired, and the new version will focus on a smaller, cleaner set of topics.
+I work through complex rules and processes to define the model of a digital tool and bring it to a working prototype. My work connects the product problem, the domain model, and the interface: what work the tool should do, which decisions remain with the person, and what a prototype can help verify.
 

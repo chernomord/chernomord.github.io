@@ -1,0 +1,32 @@
+skipToContent: Skip to content
+mainNavigation: Main navigation
+home: Home
+notes: Notes
+about: About
+projects: Projects
+language: Language
+englishLanguage: English
+russianLanguage: Russian
+englishHome: English home
+russianHome: Russian home
+toggleTheme: Switch colour theme
+publications: Publications
+noPublications: No publications in this language yet.
+noProjects: No published projects yet.
+postsMoved: Posts have moved to Notes. Continue to
+pagination: Pagination
+newer: Newer
+older: Older
+pageOf: "Page {{ .Current }} of {{ .Total }}"
+readingTime: "{{ . }} min read"
+contents: Contents
+tags: Tags
+note: Note
+essay: Essay
+case-study: Case study
+project: Project
+notFound: Page not found
+notFoundText: The address may have changed, or the page may no longer be here.
+backHome: Back to home
+aboutAuthor: About the author
+siteSubtitle: Observations and experiments
