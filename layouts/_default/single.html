@@ -1,0 +1,17 @@
+{{ define "main" }}
+<article class="article">
+  <header class="article-header">
+    <h1>{{ .Title }}</h1>
+    {{ with .RawSummary }}<p class="article-summary">{{ . }}</p>{{ end }}
+    {{ if .Params.blogKind }}<p class="article-author">{{ .Params.author | default .Site.Params.author }}</p>{{ end }}
+    {{ if .Date }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>{{ if gt .ReadingTime 0 }}<span> · {{ i18n "readingTime" .ReadingTime }}</span>{{ end }}</p>{{ end }}
+  </header>
+  {{ with .Params.cover }}{{ $src := .image }}{{ $alt := .alt | default $.Title }}{{ $artifact := false }}{{ range $.Params.artifacts }}{{ if eq .src $src }}{{ $artifact = . }}{{ end }}{{ end }}
+  <figure class="cover-figure"><a href="{{ $src | relURL }}" target="_blank" rel="noopener"><img class="cover-image" src="{{ $src | relURL }}" alt="{{ $alt }}"></a>{{ with $artifact.caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
+  {{ if and (ge (len .Fragments.Headings) 3) .TableOfContents }}<details class="toc"><summary>{{ i18n "contents" }}</summary>{{ .TableOfContents }}</details>{{ end }}
+  <div class="prose">{{ .Content }}</div>
+  {{ if .Params.tags }}<ul class="tag-list" aria-label="{{ i18n "tags" }}">{{ range .Params.tags }}<li><a href="{{ "tags/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a></li>{{ end }}</ul>{{ end }}
+  {{ $content := string .Content }}
+  {{ range .Params.artifacts }}{{ if and (ne .src $.Params.cover.image) (not (strings.Contains $content .src)) }}{{ if eq .kind "image" }}<figure class="artifact-figure"><a href="{{ .src | relURL }}" target="_blank" rel="noopener"><img src="{{ .src | relURL }}" alt="{{ .alt | default .caption | default $.Title }}"></a>{{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}{{ end }}{{ end }}
+</article>
+{{ end }}

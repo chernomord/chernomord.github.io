@@ -1,0 +1,6 @@
+<footer class="site-footer">
+  <div class="{{ if not .IsHome }}container {{ end }}footer-inner">
+    <span>© {{ now.Year }} {{ .Site.Params.author | default .Site.Title }}</span>
+    {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+  </div>
+</footer>

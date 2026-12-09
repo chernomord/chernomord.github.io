@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ $pages := .Pages }}
+{{ if eq .Section "notes" }}{{ $pages = where .RegularPages "Params.blogKind" "note" }}{{ end }}
+{{ if eq .Section "posts" }}
+  {{ $notes := .Site.GetPage "section" "notes" }}
+  <meta http-equiv="refresh" content="0;url={{ $notes.RelPermalink }}">
+  <p>{{ i18n "postsMoved" }} <a href="{{ $notes.RelPermalink }}">{{ i18n "notes" }}</a>.</p>
+{{ else }}
+  <header class="page-heading"><h1>{{ .Title }}</h1>{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}</header>
+  {{ $pages = sort $pages "Params.id" }}{{ $pages = sort $pages "Date" "desc" }}
+  {{ if $pages }}{{ $paginator := .Paginate $pages }}<div class="publication-list">{{ range $paginator.Pages }}{{ partial "publication-card.html" . }}{{ end }}</div>{{ partial "pagination.html" . }}{{ else }}<p class="empty-state">{{ i18n "noProjects" }}</p>{{ end }}
+{{ end }}
+{{ end }}

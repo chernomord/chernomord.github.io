@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T12:24:44.649432+00:00",
+  "title": "Design System: Knotra",
+  "extensions": {
+    "colorMeta": {
+      "eggplant": {
+        "role": "primary",
+        "displayName": "Eggplant",
+        "tonalRamp": [
+          "oklch(15% 0.0243 302.17)",
+          "oklch(27% 0.0486 302.17)",
+          "oklch(39% 0.0689 302.17)",
+          "oklch(51% 0.0811 302.17)",
+          "oklch(63% 0.0811 302.17)",
+          "oklch(75% 0.0648 302.17)",
+          "oklch(87% 0.0405 302.17)",
+          "oklch(95% 0.0162 302.17)"
+        ]
+      },
+      "lavender": {
+        "role": "secondary",
+        "displayName": "Lavender",
+        "tonalRamp": [
+          "oklch(15% 0.0094 306.18)",
+          "oklch(27% 0.0188 306.18)",
+          "oklch(39% 0.0267 306.18)",
+          "oklch(51% 0.0314 306.18)",
+          "oklch(63% 0.0314 306.18)",
+          "oklch(75% 0.0251 306.18)",
+          "oklch(87% 0.0157 306.18)",
+          "oklch(95% 0.0063 306.18)"
+        ]
+      },
+      "lime": {
+        "role": "primary",
+        "displayName": "Lime",
+        "tonalRamp": [
+          "oklch(15% 0.0486 118.54)",
+          "oklch(27% 0.0972 118.54)",
+          "oklch(39% 0.1378 118.54)",
+          "oklch(51% 0.1621 118.54)",
+          "oklch(63% 0.1621 118.54)",
+          "oklch(75% 0.1297 118.54)",
+          "oklch(87% 0.081 118.54)",
+          "oklch(95% 0.0324 118.54)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0 89.88)",
+          "oklch(27% 0.0 89.88)",
+          "oklch(39% 0.0 89.88)",
+          "oklch(51% 0.0 89.88)",
+          "oklch(63% 0.0 89.88)",
+          "oklch(75% 0.0 89.88)",
+          "oklch(87% 0.0 89.88)",
+          "oklch(95% 0.0 89.88)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0039 310.53)",
+          "oklch(27% 0.0078 310.53)",
+          "oklch(39% 0.0111 310.53)",
+          "oklch(51% 0.013 310.53)",
+          "oklch(63% 0.013 310.53)",
+          "oklch(75% 0.0104 310.53)",
+          "oklch(87% 0.0065 310.53)",
+          "oklch(95% 0.0026 310.53)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0153 308.74)",
+          "oklch(27% 0.0306 308.74)",
+          "oklch(39% 0.0433 308.74)",
+          "oklch(51% 0.051 308.74)",
+          "oklch(63% 0.051 308.74)",
+          "oklch(75% 0.0408 308.74)",
+          "oklch(87% 0.0255 308.74)",
+          "oklch(95% 0.0102 308.74)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "oklch(15% 0.0073 313.11)",
+          "oklch(27% 0.0146 313.11)",
+          "oklch(39% 0.0207 313.11)",
+          "oklch(51% 0.0243 313.11)",
+          "oklch(63% 0.0243 313.11)",
+          "oklch(75% 0.0195 313.11)",
+          "oklch(87% 0.0122 313.11)",
+          "oklch(95% 0.0049 313.11)"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus",
+        "tonalRamp": [
+          "oklch(15% 0.0366 301.32)",
+          "oklch(27% 0.0731 301.32)",
+          "oklch(39% 0.1036 301.32)",
+          "oklch(51% 0.1219 301.32)",
+          "oklch(63% 0.1219 301.32)",
+          "oklch(75% 0.0975 301.32)",
+          "oklch(87% 0.0609 301.32)",
+          "oklch(95% 0.0244 301.32)"
+        ]
+      },
+      "sidebar-line": {
+        "role": "neutral",
+        "displayName": "Sidebar Line",
+        "tonalRamp": [
+          "oklch(15% 0.0201 306.5)",
+          "oklch(27% 0.0402 306.5)",
+          "oklch(39% 0.057 306.5)",
+          "oklch(51% 0.0671 306.5)",
+          "oklch(63% 0.0671 306.5)",
+          "oklch(75% 0.0536 306.5)",
+          "oklch(87% 0.0335 306.5)",
+          "oklch(95% 0.0134 306.5)"
+        ]
+      },
+      "dark-paper": {
+        "role": "neutral",
+        "displayName": "Dark Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0112 302.96)",
+          "oklch(27% 0.0224 302.96)",
+          "oklch(39% 0.0318 302.96)",
+          "oklch(51% 0.0374 302.96)",
+          "oklch(63% 0.0374 302.96)",
+          "oklch(75% 0.0299 302.96)",
+          "oklch(87% 0.0187 302.96)",
+          "oklch(95% 0.0075 302.96)"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Dark Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0148 306.46)",
+          "oklch(27% 0.0296 306.46)",
+          "oklch(39% 0.042 306.46)",
+          "oklch(51% 0.0494 306.46)",
+          "oklch(63% 0.0494 306.46)",
+          "oklch(75% 0.0395 306.46)",
+          "oklch(87% 0.0247 306.46)",
+          "oklch(95% 0.0099 306.46)"
+        ]
+      },
+      "dark-text": {
+        "role": "neutral",
+        "displayName": "Dark Text",
+        "tonalRamp": [
+          "oklch(15% 0.006 308.22)",
+          "oklch(27% 0.0121 308.22)",
+          "oklch(39% 0.0171 308.22)",
+          "oklch(51% 0.0201 308.22)",
+          "oklch(63% 0.0201 308.22)",
+          "oklch(75% 0.0161 308.22)",
+          "oklch(87% 0.01 308.22)",
+          "oklch(95% 0.004 308.22)"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0127 309.35)",
+          "oklch(27% 0.0254 309.35)",
+          "oklch(39% 0.036 309.35)",
+          "oklch(51% 0.0423 309.35)",
+          "oklch(63% 0.0423 309.35)",
+          "oklch(75% 0.0339 309.35)",
+          "oklch(87% 0.0212 309.35)",
+          "oklch(95% 0.0085 309.35)"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Dark Line",
+        "tonalRamp": [
+          "oklch(15% 0.017 309.7)",
+          "oklch(27% 0.034 309.7)",
+          "oklch(39% 0.0482 309.7)",
+          "oklch(51% 0.0567 309.7)",
+          "oklch(63% 0.0567 309.7)",
+          "oklch(75% 0.0453 309.7)",
+          "oklch(87% 0.0283 309.7)",
+          "oklch(95% 0.0113 309.7)"
+        ]
+      },
+      "dark-underline": {
+        "role": "neutral",
+        "displayName": "Dark Underline",
+        "tonalRamp": [
+          "oklch(15% 0.0367 123.06)",
+          "oklch(27% 0.0733 123.06)",
+          "oklch(39% 0.1039 123.06)",
+          "oklch(51% 0.1222 123.06)",
+          "oklch(63% 0.1222 123.06)",
+          "oklch(75% 0.0978 123.06)",
+          "oklch(87% 0.0611 123.06)",
+          "oklch(95% 0.0244 123.06)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Knotra homepage wordmark."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Article and page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Publication row titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Article prose."
+      },
+      "summary": {
+        "displayName": "Summary",
+        "purpose": "Publication summaries."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Dates and reading time."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "color-transition",
+        "value": "color .15s ease-out, background-color .15s ease-out",
+        "purpose": "Links and buttons only, when reduced motion is not requested."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "stacked",
+        "value": "800px"
+      },
+      {
+        "name": "small-mobile",
+        "value": "440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Theme control",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "Circular theme control; present when scripting is available.",
+      "html": "<button class=\"ds-theme\" aria-label=\"Change theme\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M12 4a8 8 0 0 1 0 16Z\" fill=\"currentColor\"/></svg></button>",
+      "css": ".ds-theme{font-family:var(--font-ui,\"Rubik\",sans-serif);color:var(--text,#34204d);display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid var(--line,#d7cddd);border-radius:50%;background:transparent;cursor:pointer}.ds-theme:hover{background:var(--surface,#f4eff8)}.ds-theme:focus-visible{outline:3px solid var(--focus,#684894);outline-offset:5px;}@media(prefers-reduced-motion:no-preference){a,button{transition:color .15s ease-out,background-color .15s ease-out}}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Plain links with underline for the current location.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#home\" aria-current=\"page\">Главная</a><a href=\"#notes\">Заметки</a><a href=\"#author\">Об авторе</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:24px}.ds-nav a{font-family:var(--font-ui,\"Rubik\",sans-serif);color:var(--text,#34204d);display:inline-block;padding:10px 0;font-size:15px;line-height:1.4;text-decoration:none}.ds-nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.5em}.ds-nav a:hover{text-decoration:underline;text-underline-offset:.5em}.ds-nav a:focus-visible{outline:3px solid var(--focus,#684894);outline-offset:5px;}@media(prefers-reduced-motion:no-preference){a,button{transition:color .15s ease-out,background-color .15s ease-out}}"
+    },
+    {
+      "name": "Publication row",
+      "kind": "card",
+      "refersTo": "publication-row",
+      "description": "Open editorial row with metadata, linked title and serif summary.",
+      "html": "<article class=\"ds-publication\"><p class=\"ds-meta\">9 декабря 2026 · 3 мин</p><h2><a href=\"#article\">Наблюдения и эксперименты</a></h2><p class=\"ds-summary\">Тексты Славы Комарова.</p></article>",
+      "css": ".ds-publication{font-family:var(--font-ui,\"Rubik\",sans-serif);color:var(--text,#34204d);padding:28px 0 32px;border-bottom:1px solid var(--line,#d7cddd)}.ds-meta{margin:0;color:var(--muted,#675775);font-size:14px;line-height:1.6}.ds-publication h2{margin:14px 0 18px;font-size:clamp(28px,3vw,42px);font-weight:600;line-height:1.15;letter-spacing:-.03em}.ds-publication a{color:inherit;text-decoration:none}.ds-publication a:hover{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.1em}.ds-publication a:focus-visible{outline:3px solid var(--focus,#684894);outline-offset:5px;}.ds-summary{margin:0;max-width:65ch;font-family:var(--font-reading,\"PT Serif\",Georgia,serif);font-size:21px;line-height:1.5}@media(prefers-reduced-motion:no-preference){a,button{transition:color .15s ease-out,background-color .15s ease-out}}"
+    },
+    {
+      "name": "Quotation",
+      "kind": "custom",
+      "refersTo": "quotation",
+      "description": "A flat tonal reading block.",
+      "html": "<blockquote class=\"ds-quote\">Наблюдения, разборы и эксперименты.</blockquote>",
+      "css": ".ds-quote{margin:0;padding:20px 24px;background:var(--surface,#f4eff8);color:var(--text,#34204d);font-family:var(--font-reading,\"PT Serif\",Georgia,serif);font-size:21px;line-height:1.7}"
+    },
+    {
+      "name": "Contents disclosure",
+      "kind": "custom",
+      "refersTo": "contents",
+      "description": "Native expandable table of contents.",
+      "html": "<details class=\"ds-toc\"><summary>Содержание</summary><ul><li><a href=\"#observation\">Наблюдение</a></li><li><a href=\"#experiment\">Эксперимент</a></li></ul></details>",
+      "css": ".ds-toc{font-family:var(--font-ui,\"Rubik\",sans-serif);color:var(--text,#34204d);padding:16px 20px;border:1px solid var(--line,#d7cddd);font-size:15px;line-height:1.7}.ds-toc summary{cursor:pointer;font-weight:500}.ds-toc ul{margin:12px 0 0;padding-left:24px}.ds-toc a{color:var(--accent,#34204d);text-underline-offset:.18em;text-decoration-thickness:.07em}.ds-toc a:hover{text-decoration-thickness:.12em}.ds-toc a:focus-visible{outline:3px solid var(--focus,#684894);outline-offset:5px;}.ds-toc summary:focus-visible{outline:3px solid var(--focus,#684894);outline-offset:5px;}"
+    },
+    {
+      "name": "Tag links",
+      "kind": "chip",
+      "description": "Text links; tags are not filled badges.",
+      "html": "<ul class=\"ds-tags\" aria-label=\"Tags\"><li><a href=\"#model\">Модели</a></li><li><a href=\"#experiment\">Эксперименты</a></li></ul>",
+      "css": ".ds-tags{font-family:var(--font-ui,\"Rubik\",sans-serif);color:var(--text,#34204d);display:flex;flex-wrap:wrap;gap:12px 20px;list-style:none;padding:24px 0 0;margin:42px 0 0;border-top:1px solid var(--line,#d7cddd);font-size:14px;line-height:1.5}.ds-tags a{color:var(--accent,#34204d);text-decoration-thickness:.07em;text-underline-offset:.18em}.ds-tags a:hover{text-decoration-thickness:.12em}.ds-tags a:focus-visible{outline:3px solid var(--focus,#684894);outline-offset:5px;}@media(prefers-reduced-motion:no-preference){a,button{transition:color .15s ease-out,background-color .15s ease-out}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "An author’s recognizable frame",
+    "overview": "Knotra frames Slava Komarov’s observations with a strong typographic identity and a quiet reading surface. Eggplant and lavender establish the frame; lime marks the wordmark and the leading publication. The visual voice is direct, personal and editorial.\n\nRubik supplies structure while PT Serif carries the author’s prose. Flat surfaces, restrained rules and aligned text keep attention on the writing. Knotra’s organizational meaning remains open; the design preserves explicit authorship without implying a studio, team or service offering.",
+    "keyCharacteristics": [
+      "A saturated identity frame around a quiet reading surface.",
+      "Rubik structure and PT Serif prose.",
+      "Flat publication rows and visible keyboard focus."
+    ],
+    "rules": [
+      {
+        "name": "The Theme Pairing Rule",
+        "body": "Switch text, background, surface and divider roles together using the existing theme variables; preserve the eggplant identity field.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** use the existing theme variables for both light and dark surfaces.",
+      "**Do** align article titles, summaries, metadata and prose to the same reading column.",
+      "**Do** preserve explicit author attribution alongside the Knotra identity.",
+      "**Do** keep navigation and publication structure derived from the published corpus.",
+      "**Do** preserve image proportions and the existing restrained color transitions."
+    ],
+    "donts": [
+      "**Don’t** add shadows, rounded publication cards or decorative gradients to these flat editorial surfaces.",
+      "**Don’t** turn text tags into filled pills without a further design decision.",
+      "**Don’t** describe Knotra as a studio, team or service business before the author resolves its meaning.",
+      "**Don’t** use the homepage sidebar as a requirement for every page type."
+    ]
+  }
+}

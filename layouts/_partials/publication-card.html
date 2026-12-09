@@ -1,0 +1,9 @@
+<article class="publication-card">
+  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>{{ with .ReadingTime }}<span> · {{ i18n "readingTime" . }}</span>{{ end }}</p>
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  {{ with .RawSummary }}<p class="summary">{{ . }}</p>{{ end }}
+  {{ with .Params.cover }}
+    {{ $image := .image }}{{ $alt := .alt | default $.Title }}
+    <a class="card-cover" href="{{ $.RelPermalink }}"><img src="{{ $image | relURL }}" alt="{{ $alt }}" loading="lazy"></a>
+  {{ end }}
+</article>
