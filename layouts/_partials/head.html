@@ -1,21 +1,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{ $description := .Description | default .RawSummary | default .Site.Params.description | default .Site.Title }}
+{{ $pageTitle := .Title | default .Site.Title }}
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $description | plainify }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{ range .Translations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
-{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Title }}" href="{{ .Permalink }}">{{ end }}
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ $pageTitle }}" href="{{ .Permalink }}">{{ end }}
 {{ $isPublication := in (slice "note" "essay" "case-study") .Params.blogKind }}
 <meta property="og:type" content="{{ if $isPublication }}article{{ else }}website{{ end }}">
-<meta property="og:title" content="{{ .Title }}">
+<meta property="og:title" content="{{ $pageTitle }}">
 <meta property="og:description" content="{{ $description | plainify }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:locale" content="{{ .Site.Language.Locale }}">
 {{ with .Params.cover.image }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
 <meta name="twitter:card" content="{{ if .Params.cover.image }}summary_large_image{{ else }}summary{{ end }}">
-<meta name="twitter:title" content="{{ .Title }}">
+<meta name="twitter:title" content="{{ $pageTitle }}">
 <meta name="twitter:description" content="{{ $description | plainify }}">
 {{ with .Params.cover.image }}<meta name="twitter:image" content="{{ . | absURL }}">{{ end }}
 {{ if $isPublication }}

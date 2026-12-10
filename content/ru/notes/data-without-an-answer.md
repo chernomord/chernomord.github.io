@@ -9,14 +9,7 @@ summary: "Можно дать человеку все нужные данные 
 projects: []
 threads: []
 tags: [product-design]
-artifacts:
-  - id: data-without-an-answer-illustration
-    kind: image
-    src: /images/notes/data-without-an-answer.png
-    caption: "Какая прибыль за квартал? — Вот отчёт."
-cover:
-  image: /images/notes/data-without-an-answer.png
-  alt: "На вопрос о прибыли за квартал сотрудница отвечает «Вот отчёт» и указывает на длинную распечатку."
+artifacts: []
 ---
 
 — Какая прибыль за квартал?  
