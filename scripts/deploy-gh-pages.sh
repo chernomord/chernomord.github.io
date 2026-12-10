@@ -41,7 +41,7 @@ cleanup() {
 }
 trap cleanup EXIT HUP INT TERM
 
-hugo build --logLevel info --minify --cleanDestinationDir --cacheDir "$cache_directory" --destination "$build_directory"
+hugo build --logLevel info --minify --cleanDestinationDir --ignoreCache --cacheDir "$cache_directory" --destination "$build_directory"
 
 git worktree add --quiet --detach "$publish_worktree" origin/gh-pages
 worktree_added=1
