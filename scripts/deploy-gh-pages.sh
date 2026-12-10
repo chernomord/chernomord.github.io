@@ -48,11 +48,11 @@ worktree_added=1
 
 if [ "$mode" = "dry-run" ]; then
   printf '%s\n' "Changes that would be published to gh-pages:"
-  rsync -ani --delete --exclude '.git' "$build_directory/" "$publish_worktree/"
+  rsync -anic --delete --exclude '.git' "$build_directory/" "$publish_worktree/"
   exit 0
 fi
 
-rsync -a --delete --exclude '.git' "$build_directory/" "$publish_worktree/"
+rsync -ac --delete --exclude '.git' "$build_directory/" "$publish_worktree/"
 git -C "$publish_worktree" add --all
 
 if git -C "$publish_worktree" diff --cached --quiet; then
