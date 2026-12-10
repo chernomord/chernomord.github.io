@@ -29,6 +29,7 @@ remote_revision="$(git rev-parse origin/master)"
 
 temporary_root="$(mktemp -d "${TMPDIR:-/tmp}/chernomord-deploy.XXXXXX")"
 build_directory="$temporary_root/build"
+cache_directory="$temporary_root/cache"
 publish_worktree="$temporary_root/gh-pages"
 worktree_added=0
 
@@ -40,7 +41,7 @@ cleanup() {
 }
 trap cleanup EXIT HUP INT TERM
 
-hugo build --logLevel info --minify --cleanDestinationDir --destination "$build_directory"
+hugo build --logLevel info --minify --cleanDestinationDir --cacheDir "$cache_directory" --destination "$build_directory"
 
 git worktree add --quiet --detach "$publish_worktree" origin/gh-pages
 worktree_added=1
