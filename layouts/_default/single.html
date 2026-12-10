@@ -10,6 +10,16 @@
   <figure class="cover-figure"><a href="{{ $src | relURL }}" target="_blank" rel="noopener"><img class="cover-image" src="{{ $src | relURL }}" alt="{{ $alt }}"></a>{{ with $artifact.caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
   {{ if and (ge (len .Fragments.Headings) 3) .TableOfContents }}<details class="toc"><summary>{{ i18n "contents" }}</summary>{{ .TableOfContents }}</details>{{ end }}
   <div class="prose">{{ .Content }}</div>
+  {{ with .Params.threads }}
+    {{ $threads := where (partial "research-threads.html" $.Site) "Params.id" "in" . }}
+    {{ with $threads }}
+      <ul class="tag-list" aria-label="{{ i18n "researchThreads" }}">
+        {{ range . }}
+          <li><a href="{{ .RelPermalink }}">{{ i18n "wholeThread" }} — {{ .Title }}</a></li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  {{ end }}
   {{ if .Params.tags }}<ul class="tag-list" aria-label="{{ i18n "tags" }}">{{ range .Params.tags }}<li><a href="{{ "tags/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a></li>{{ end }}</ul>{{ end }}
   {{ $content := string .Content }}
   {{ range .Params.artifacts }}{{ if and (ne .src $.Params.cover.image) (not (strings.Contains $content .src)) }}{{ if eq .kind "image" }}<figure class="artifact-figure"><a href="{{ .src | relURL }}" target="_blank" rel="noopener"><img src="{{ .src | relURL }}" alt="{{ .alt | default .caption | default $.Title }}"></a>{{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}{{ end }}{{ end }}

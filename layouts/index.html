@@ -1,11 +1,19 @@
 {{ define "main" }}
 {{ $pubs := where .Site.RegularPages "Params.blogKind" "in" (slice "note" "essay" "case-study") }}
 {{ $pubs = sort $pubs "Params.id" }}{{ $pubs = sort $pubs "Date" "desc" }}
+{{ $paginator := .Paginate $pubs }}
 <section class="home-feed" aria-label="{{ i18n "publications" }}">
   {{ if $pubs }}
-    {{ $paginator := .Paginate $pubs }}
     <div class="publication-list">{{ range $paginator.Pages }}{{ partial "publication-card.html" . }}{{ end }}</div>
     {{ partial "pagination.html" . }}
   {{ else }}<p class="empty-state">{{ i18n "noPublications" }}</p>{{ end }}
 </section>
+{{ with partial "research-threads.html" .Site }}
+  <section class="prose home-threads">
+    <h2>{{ i18n "researchThreads" }}</h2>
+    <ul>
+      {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+    </ul>
+  </section>
+{{ end }}
 {{ end }}

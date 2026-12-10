@@ -1,0 +1,29 @@
+{{ define "main" }}
+<article class="article">
+  <header class="article-header">
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="prose">
+    {{ .Content }}
+    {{ if eq .Params.blogKind "research-thread" }}
+      {{ if eq .Params.state "promoted" }}
+        <h2>{{ i18n "threadNotes" }}</h2>
+        <ul class="thread-notes">
+          {{ range partial "thread-notes.html" . }}
+            <li>
+              <a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a>
+              {{ with .page.RawSummary }}<p>{{ . }}</p>{{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      {{ end }}
+    {{ else }}
+      <ul>
+        {{ range partial "research-threads.html" .Site }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  </div>
+</article>
+{{ end }}

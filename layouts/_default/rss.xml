@@ -4,6 +4,12 @@
 {{- else if eq .Kind "section" -}}
   {{- $items = .RegularPages -}}
   {{- if eq .Section "notes" -}}{{- $items = where $items "Params.blogKind" "note" -}}{{- end -}}
+  {{- if and (eq .Params.blogKind "research-thread") (eq .Params.state "promoted") -}}
+    {{- $items = slice -}}
+    {{- range partial "thread-notes.html" . -}}
+      {{- $items = $items | append .page -}}
+    {{- end -}}
+  {{- end -}}
 {{- else -}}
   {{- $items = .Pages -}}
 {{- end -}}

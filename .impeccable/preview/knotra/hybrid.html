@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knotra — третий вариант</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;1,400&family=Rubik:wght@400;500;600;700;800&display=swap');
+:root{--brand:#34204d;--paper:#ffffff;--ink:#34204d;--lime:#d6ef68}
+*{box-sizing:border-box}
+html,body{margin:0;width:1440px;height:900px;overflow:hidden}
+body{color:var(--ink);background:var(--paper);font-family:'Rubik',sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--lime);outline-offset:6px}
+::selection{background:var(--lime);color:var(--ink)}
+.page{display:grid;grid-template-columns:488px 1fr;height:900px}
+.author{background:var(--brand);color:#e9dff5;padding:45px 46px 40px;display:flex;flex-direction:column}
+.author h1{font-size:92px;font-weight:700;line-height:.97;letter-spacing:-.04em;margin:53px 0 43px}
+.author h1 span{display:block}
+.author p{font-family:'PT Serif',serif;font-size:27px;line-height:1.46;margin:0;max-width:375px}
+.author .about{margin-top:31px;align-self:flex-start;border-bottom:2px solid var(--lime);padding-bottom:6px;font-size:18px}
+.author .closing{margin-top:auto;padding-top:28px;border-top:1px solid #ffffff70;display:flex;justify-content:space-between;font-size:16px}
+.author .opening{font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.author .opening a{font-size:15px}
+main{padding:0 62px 0 66px;background:var(--paper)}
+nav{height:80px;display:flex;align-items:center;gap:29px;border-bottom:1px solid #c9bfce;font-size:18px}
+nav .active{padding:8px 0;border-bottom:3px solid var(--brand)}
+nav .rss{margin-left:auto;font-size:15px}
+.feed{padding-top:34px}
+.entry{padding:0 0 29px;margin:0 0 27px;border-bottom:1px solid #c9bfce}
+.date{font-size:16px;line-height:1.4;color:#675775;margin:0 0 14px;font-variant-numeric:tabular-nums}
+h2{font-size:43px;font-weight:600;letter-spacing:-.028em;line-height:1.13;margin:0 0 17px;max-width:750px;text-wrap:balance}
+.entry:first-child h2{font-size:61px;font-weight:700;line-height:1.05;max-width:670px;letter-spacing:-.035em}
+.entry:first-child h2 a{background:linear-gradient(transparent 89%,var(--lime) 89%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.summary{font-family:'PT Serif',serif;font-size:23px;line-height:1.46;margin:0;max-width:700px}
+.entry:last-child{border-bottom:0}
+.author h1{font-size:96px;margin:40px 0}.author h1 .journal{font-size:32px;font-weight:500;line-height:1.2;letter-spacing:-.02em;margin-top:30px;color:var(--lime)}.author p.author-name{font:600 20px/1.4 Rubik,sans-serif;margin:5px 0 12px}.author p{font-size:23px}.author .opening{font-size:16px}@media(max-width:1439px){html,body{width:100%;height:auto;min-height:900px;overflow:auto}body{width:100%}.page{height:auto;min-height:900px;grid-template-columns:34% 1fr}.author{padding:36px}.author h1{font-size:clamp(50px,6.5vw,96px)}main{min-width:0;padding-left:40px;padding-right:40px}article{min-width:0}article>div{min-width:0}.summary{font-size:20px}article p{font-size:20px}.entry:first-child h2{font-size:48px}h2{font-size:34px}.topline nav{gap:20px}main:not(.page main){margin-left:40px;margin-right:40px;grid-template-columns:230px minmax(0,1fr);gap:36px}}@media(max-width:760px){header{padding:24px;height:auto}.topline{align-items:start}.topline nav{gap:12px;font-size:14px;flex-wrap:wrap}.topline nav a:last-child{margin-left:0}h1{font-size:clamp(40px,8vw,65px);margin:35px 0 12px}.page{display:block}.author{padding:25px}.author h1{font-size:72px;margin:28px 0}.author h1 .journal{font-size:25px}.author .closing{margin-top:30px}.author p{max-width:40ch}.author .about{margin-top:20px}main,main:not(.page main){display:block;margin:0;padding:25px}.intro{max-width:40ch}.entries{margin-top:40px}article{grid-template-columns:80px minmax(0,1fr);gap:15px}time{font-size:13px}article:first-child h2,.entry:first-child h2{font-size:36px}h2{font-size:28px}.summary,article p{font-size:18px}nav{height:65px;font-size:14px;gap:18px}.more{margin-left:95px}}
+/* The side column carries the identity while the feed starts at the top. */
+.author h1{color:var(--lime)}
+.author h1 .journal{color:#e9dff5}
+.author .about{color:#e9dff5}
+.author .closing{border-color:#76628b;color:#e9dff5}
+nav .compare-link{margin-left:auto;font-size:15px}
+.entry:first-child h2 a{background:none;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:.14em;text-underline-offset:.03em;text-decoration-skip-ink:none}
+.entry h2 a:hover{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
+nav a:focus-visible{outline-color:var(--brand)}
+@media(max-width:760px){
+  .author{padding:24px}
+  .author h1{font-size:52px;line-height:1;display:flex;align-items:center;gap:24px;margin:0 0 24px}
+  .author h1 .journal{font-size:18px;line-height:1.25;letter-spacing:0;margin:0}
+  .author p:not(.author-name),.author .closing{display:none}
+  .author p.author-name{display:inline;font-size:16px;margin:0 20px 0 0}
+  .author .about{display:inline;font-size:15px;margin:0;padding-bottom:3px}
+  main,main:not(.page main){padding:0 24px 30px}
+  nav{height:62px;font-size:15px;gap:20px}
+  nav .compare-link{font-size:13px}
+  .feed{padding-top:26px}
+  .entry:first-child h2{font-size:36px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<aside class="author" id="author">
+
+<h1>Knotra<span class="journal">Наблюдения<br>и эксперименты</span></h1>
+<p class="author-name">Слава Комаров</p><p>Беру задачи, где нужно разобраться в сложных правилах или процессах, определить модель цифрового инструмента и довести её до работающего прототипа.</p>
+<a href="#author" class="about">Об авторе</a>
+<div class="closing"><span>Наблюдения и разборы</span><span>© 2026</span></div>
+</aside>
+<main>
+<nav aria-label="Основная навигация"><a href="hybrid.html" class="active" aria-current="page">Заметки</a><a href="#author">Об авторе</a><a href="index.html#third" class="compare-link">Сравнить варианты</a></nav>
+<section class="feed" aria-label="Последние публикации">
+<article class="entry">
+<p class="date">2 декабря 2026</p>
+<h2><a href="hybrid-coffee.html">Кофеварка уже<br>в расчёте?</a></h2>
+<p class="summary">В калькуляторе убрали кнопку «Рассчитать». А потом понадобилось прикинуть, сколько добавит кофеварка.</p>
+</article>
+<article class="entry">
+<p class="date">25 ноября 2026</p>
+<h2><a href="hybrid-moovit.html">Пустая карта<br>в соседнем городе</a></h2>
+<p class="summary">Открываешь Moovit в соседнем городе. Приложение показывает, где ты, а маршрутов на карте нет.</p>
+</article>
+<article class="entry">
+<p class="date">23 ноября 2026</p>
+<h2><a href="hybrid-article.html">Тебе прислали песню в Spotify</a></h2>
+<p class="summary">В телефоне я увидел уведомление! Ну, думаю, победа.</p>
+</article>
+</section>
+</main>
+</div>
+</body>
+</html>

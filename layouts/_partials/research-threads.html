@@ -1,0 +1,3 @@
+{{- $threads := where .Pages "Params.blogKind" "research-thread" -}}
+{{- $threads = where $threads "Params.state" "promoted" -}}
+{{- return (sort (where $threads "Draft" false) "Title") -}}

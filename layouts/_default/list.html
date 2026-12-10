@@ -8,6 +8,14 @@
 {{ else }}
   <header class="page-heading"><h1>{{ .Title }}</h1>{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}</header>
   {{ $pages = sort $pages "Params.id" }}{{ $pages = sort $pages "Date" "desc" }}
-  {{ if $pages }}{{ $paginator := .Paginate $pages }}<div class="publication-list">{{ range $paginator.Pages }}{{ partial "publication-card.html" . }}{{ end }}</div>{{ partial "pagination.html" . }}{{ else }}<p class="empty-state">{{ i18n "noProjects" }}</p>{{ end }}
+  {{ $paginator := .Paginate $pages }}
+  {{ if $pages }}
+    <div class="publication-list">{{ range $paginator.Pages }}{{ partial "publication-card.html" . }}{{ end }}</div>
+    {{ partial "pagination.html" . }}
+  {{ else if eq .Section "projects" }}
+    <p class="empty-state">{{ i18n "noProjects" }}</p>
+  {{ else }}
+    <p class="empty-state">{{ i18n "noPublications" }}</p>
+  {{ end }}
 {{ end }}
 {{ end }}
