@@ -1,6 +1,7 @@
 # Blog presentation
 
 Mode — Read. The user approved the third sketch on 9 December 2026.
+The author chose light-only presentation on 10 December 2026.
 Reference — `.impeccable/preview/knotra/hybrid.html`.
 
 ## Direction contract

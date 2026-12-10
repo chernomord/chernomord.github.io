@@ -11,12 +11,6 @@ colors:
   line: "#d7cddd"
   focus: "#684894"
   sidebar-line: "#76628b"
-  dark-paper: "#21192c"
-  dark-surface: "#30233d"
-  dark-text: "#eee7f5"
-  dark-muted: "#c2b3cf"
-  dark-line: "#554363"
-  dark-underline: "#718a2d"
 typography:
   display:
     fontFamily: '"Rubik", sans-serif'
@@ -49,8 +43,6 @@ typography:
     fontFamily: '"Rubik", sans-serif'
     fontSize: "14px"
     lineHeight: 1.6
-rounded:
-  round: "50%"
 spacing:
   small: "12px"
   medium: "16px"
@@ -58,14 +50,6 @@ spacing:
   section: "24px"
   large: "32px"
 components:
-  theme-toggle:
-    textColor: "{colors.eggplant}"
-    rounded: "{rounded.round}"
-    padding: "0"
-    width: "40px"
-    height: "40px"
-  theme-toggle-hover:
-    backgroundColor: "{colors.surface}"
   navigation:
     textColor: "{colors.eggplant}"
     padding: "10px 0"
@@ -98,21 +82,20 @@ Rubik supplies structure while PT Serif carries the author’s prose. Flat surfa
 
 ### Primary
 
-- **Eggplant** supplies the identity field, light-theme text and links.
+- **Eggplant** supplies the identity field, reading text and links.
 - **Lime** marks the wordmark, text selection and the leading homepage title underline. It also supplies focus contrast on the identity field.
 
 ### Secondary
 
-- **Lavender** supplies identity text and dark-theme link color.
+- **Lavender** supplies identity text.
 
 ### Neutral
 
 - **Paper**, **Surface**, **Muted** and **Line** distinguish the reading background, quotations/code, supporting text and dividers.
 - **Sidebar Line** separates the identity footer without using the reading-surface divider.
-- **Dark Paper**, **Dark Surface**, **Dark Text**, **Dark Muted** and **Dark Line** replace their light-theme counterparts. **Dark Underline** preserves a subdued title marker behind light text.
-- **Focus** supplies the light-theme keyboard outline; dark mode uses Lime.
+- **Focus** supplies the keyboard outline on the reading surface; the identity field uses Lime.
 
-**The Theme Pairing Rule.** Switch text, background, surface and divider roles together using the existing theme variables; preserve the eggplant identity field.
+**Light presentation.** The white reading surface and eggplant identity field form the current design. On 10 December 2026 the author chose one light presentation. Reintroducing a dark mode requires a new design decision.
 
 ## Typography
 
@@ -137,7 +120,7 @@ The shared container is at most 1180px wide with 2rem side clearance. Article an
 
 The implemented desktop home is a top-aligned split composition: a sticky identity field at 34% (minimum 320px) beside the chronological feed, within a 1680px shell. The identity field fills at least the viewport height. Feed gutters scale from 28px to 64px. These are homepage patterns, not a universal page shell; inner pages use a compact masthead.
 
-At 1100px the identity share becomes 31% and surrounding spacing tightens. At 800px the split stacks, the identity becomes a compact header, and author details move into native disclosure. Shared side gutters become 20px; homepage gutters are 24px. Article body text becomes 19px at line height 1.65; publication summaries become 18px. At 440px typography and navigation gaps tighten again; homepage language links remain unbroken with no maximum character width and header tools retain a 10px gap. The article header is 38px below 800px and 34px below 440px.
+At 1100px the identity share becomes 31% and surrounding spacing tightens. At 800px the split stacks, the identity becomes a compact header, and author details move into native disclosure. Shared side gutters become 20px; homepage gutters are 24px. Article body text becomes 19px at line height 1.65; publication summaries become 18px. At 440px typography and navigation gaps tighten again; homepage language links remain unbroken with no maximum character width. The article header is 38px below 800px and 34px below 440px.
 
 Spacing uses repeated 12px, 16px, 20px, 24px and 32px steps alongside context-specific editorial margins. Do not impose a new global scale over the existing responsive values.
 
@@ -147,7 +130,7 @@ Surfaces are flat with no box shadows. Tonal fields, thin dividers and typograph
 
 ## Shapes
 
-Editorial blocks and images have square corners. The theme control is circular; it is the recurring rounded exception. Publication rows are open text regions with bottom rules rather than enclosed tiles. Images retain their proportions and are capped by available width.
+Editorial blocks and images have square corners. Publication rows are open text regions with bottom rules rather than enclosed tiles. Images retain their proportions and are capped by available width.
 
 ## Components
 
@@ -157,11 +140,7 @@ The homepage wordmark is lime on eggplant, with lavender supporting text. The in
 
 ### Navigation
 
-Plain text links use regular Rubik. Current navigation has a thicker underline; hover adds an underline. Header tools collect the language link and circular theme control. Inner-page navigation wraps onto its own row below 800px.
-
-### Theme control
-
-A transparent circular button has a thin divider-color border and a two-tone circle icon. Hover uses the current surface tone. Desktop size is 40px, falling to 36px below 800px and 32px below 440px. It appears only when JavaScript can operate it.
+Plain text links use regular Rubik. Current navigation has a thicker underline; hover adds an underline. The header includes the language link. Inner-page navigation wraps onto its own row below 800px.
 
 ### Publication rows
 
@@ -182,7 +161,7 @@ Links, buttons and summaries receive a 3px focus outline offset by 5px. Sidebar 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use the existing theme variables for both light and dark surfaces.
+- **Do** preserve the white reading surface and eggplant identity field.
 - **Do** align article titles, summaries, metadata and prose to the same reading column.
 - **Do** preserve explicit author attribution alongside the Knotra identity.
 - **Do** keep navigation and publication structure derived from the published corpus.

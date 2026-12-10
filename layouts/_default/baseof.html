@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ .Site.Language.Lang }}" dir="{{ .Language.Direction | default "ltr" }}" data-theme="light">
+<html lang="{{ .Site.Language.Lang }}" dir="{{ .Language.Direction | default "ltr" }}">
   <head>{{ partial "head.html" . }}</head>
   <body class="{{ if .IsHome }}home-page{{ else }}inner-page{{ end }}">
     <a class="skip-link" href="#main">{{ i18n "skipToContent" }}</a>

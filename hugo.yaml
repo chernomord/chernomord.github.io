@@ -31,7 +31,6 @@ caches:
 params:
   description: "Notes on designing digital tools for complex rules and processes."
   author: "Slava Komarov"
-  defaultTheme: auto
 
 languages:
   en:
