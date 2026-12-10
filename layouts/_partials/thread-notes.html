@@ -1,0 +1,8 @@
+{{- $notes := where .Site.RegularPages "Params.blogKind" "note" -}}
+{{- $notes = where (where $notes "Draft" false) "Params.threads" "intersect" (slice .Params.id) -}}
+{{- $entries := slice -}}
+{{- range $notes -}}
+  {{- $date := time.AsTime (.Params.occurredAt | default .Date) -}}
+  {{- $entries = $entries | append (dict "page" . "id" .Params.id "date" $date.Unix) -}}
+{{- end -}}
+{{- return (sort (sort $entries "id") "date" "desc") -}}

@@ -12,6 +12,11 @@
         {{ end }}
         {{ $projects := where (where .Site.RegularPages "Params.blogKind" "project") "Params.visibility" "in" (slice "listed" "featured") }}
         {{ if $projects }}{{ with .Site.GetPage "section" "projects" }}<li><a href="{{ .RelPermalink }}">{{ i18n "projects" }}</a></li>{{ end }}{{ end }}
+        {{ if ge (len (partial "research-threads.html" .Site)) 2 }}
+          {{ with .Site.GetPage "section" "threads" }}
+            <li><a href="{{ .RelPermalink }}">{{ i18n "researchThreads" }}</a></li>
+          {{ end }}
+        {{ end }}
       </ul>
     </nav>
     <div class="header-tools">
