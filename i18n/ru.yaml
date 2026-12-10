@@ -32,3 +32,11 @@ notFoundText: Возможно, адрес изменился или стран�
 backHome: На главную
 aboutAuthor: Об авторе
 siteSubtitle: Наблюдения и эксперименты
+partOfThread: "Цикл:"
+moreInThread: Ещё в этом цикле
+allThreads: Все циклы
+threadArticleCount:
+  one: "{{ .Count }} статья"
+  few: "{{ .Count }} статьи"
+  many: "{{ .Count }} статей"
+  other: "{{ .Count }} статьи"

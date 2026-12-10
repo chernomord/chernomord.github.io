@@ -172,3 +172,7 @@ Links, buttons and summaries receive a 3px focus outline offset by 5px. Sidebar 
 - **Don’t** turn text tags into filled pills without a further design decision.
 - **Don’t** describe Knotra as a studio, team or service business before the author resolves its meaning.
 - **Don’t** use the homepage sidebar as a requirement for every page type.
+
+### Research thread navigation
+
+Published promoted threads appear in a compact surface-tone block before the home feed (up to three, with an index link when more exist). Each entry shows its computed published-note count. Linked publications identify their thread in previews and above the article title. After the article body, a separated navigation block links the thread and its other published notes, excluding the current note and preserving the collection order. These links use current-language relation metadata; unpublished or candidate threads do not gain navigation. The existing main-menu threshold remains unchanged.

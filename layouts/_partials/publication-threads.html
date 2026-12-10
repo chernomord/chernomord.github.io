@@ -1,0 +1,8 @@
+{{- with .Params.threads -}}
+  {{- $threads := where (partial "research-threads.html" $.Site) "Params.id" "in" . -}}
+  {{- with $threads }}
+<ul class="publication-threads" aria-label="{{ i18n "researchThreads" }}">
+  {{ range . }}<li>{{ i18n "partOfThread" }} <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+</ul>
+  {{- end -}}
+{{- end -}}

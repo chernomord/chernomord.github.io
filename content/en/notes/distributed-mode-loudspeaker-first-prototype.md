@@ -5,7 +5,7 @@ title: "A distributed-mode loudspeaker from a tabletop accident"
 blogKind: note
 date: 2026-08-17
 occurredAt: 2026-08-17
-draft: true
+draft: false
 summary: "A tabletop accident became a 50 W distributed-mode loudspeaker and a clearer next experiment."
 projects: [distributed-mode-sound-system]
 threads: [diy]

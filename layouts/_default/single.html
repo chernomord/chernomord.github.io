@@ -1,6 +1,7 @@
 {{ define "main" }}
 <article class="article">
   <header class="article-header">
+    {{ partial "publication-threads.html" . }}
     <h1>{{ .Title }}</h1>
     {{ with .RawSummary }}<p class="article-summary">{{ . }}</p>{{ end }}
     {{ if .Params.blogKind }}<p class="article-author">{{ .Params.author | default .Site.Params.author }}</p>{{ end }}
@@ -11,13 +12,16 @@
   {{ if and (ge (len .Fragments.Headings) 3) .TableOfContents }}<details class="toc"><summary>{{ i18n "contents" }}</summary>{{ .TableOfContents }}</details>{{ end }}
   <div class="prose">{{ .Content }}</div>
   {{ with .Params.threads }}
-    {{ $threads := where (partial "research-threads.html" $.Site) "Params.id" "in" . }}
-    {{ with $threads }}
-      <ul class="tag-list" aria-label="{{ i18n "researchThreads" }}">
-        {{ range . }}
-          <li><a href="{{ .RelPermalink }}">{{ i18n "wholeThread" }} — {{ .Title }}</a></li>
-        {{ end }}
-      </ul>
+    {{ range where (partial "research-threads.html" $.Site) "Params.id" "in" . }}
+      {{ $others := where (partial "thread-notes.html" .) "id" "ne" $.Params.id }}
+      {{ $thread := . }}
+      {{ with $others }}
+      <nav class="thread-related" aria-label="{{ i18n "moreInThread" }}: {{ $thread.Title }}">
+        <h2>{{ i18n "moreInThread" }}</h2>
+        <p class="thread-related-title"><a href="{{ $thread.RelPermalink }}">{{ $thread.Title }}</a></p>
+        <ul>{{ range . }}<li><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></li>{{ end }}</ul>
+      </nav>
+      {{ end }}
     {{ end }}
   {{ end }}
   {{ if .Params.tags }}<ul class="tag-list" aria-label="{{ i18n "tags" }}">{{ range .Params.tags }}<li><a href="{{ "tags/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a></li>{{ end }}</ul>{{ end }}

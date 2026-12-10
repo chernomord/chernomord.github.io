@@ -32,3 +32,9 @@ notFoundText: The address may have changed, or the page may no longer be here.
 backHome: Back to home
 aboutAuthor: About the author
 siteSubtitle: Observations and experiments
+partOfThread: "Series:"
+moreInThread: More in this series
+allThreads: All series
+threadArticleCount:
+  one: "{{ .Count }} article"
+  other: "{{ .Count }} articles"

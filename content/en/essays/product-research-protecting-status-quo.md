@@ -5,7 +5,7 @@ title: "When Product Research Starts Protecting the Status Quo"
 blogKind: essay
 date: 2026-08-13
 occurredAt: 2026-08-13
-draft: true
+draft: false
 summary: "Early product research can make every direction look blocked when it asks evidence to decide the fate of the whole idea."
 projects: []
 threads: [product-research, configuration-solvers]

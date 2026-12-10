@@ -2,18 +2,21 @@
 {{ $pubs := where .Site.RegularPages "Params.blogKind" "in" (slice "note" "essay" "case-study") }}
 {{ $pubs = sort $pubs "Params.id" }}{{ $pubs = sort $pubs "Date" "desc" }}
 {{ $paginator := .Paginate $pubs }}
+{{ with partial "research-threads.html" .Site }}
+<section class="home-threads" aria-labelledby="home-threads-heading">
+  <h2 id="home-threads-heading">{{ i18n "researchThreads" }}</h2>
+  <ul>
+    {{ range first 3 . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="thread-count">{{ i18n "threadArticleCount" (len (partial "thread-notes.html" .)) }}</span></li>
+    {{ end }}
+  </ul>
+  {{ if gt (len .) 3 }}{{ with $.Site.GetPage "section" "threads" }}<a class="all-threads" href="{{ .RelPermalink }}">{{ i18n "allThreads" }}</a>{{ end }}{{ end }}
+</section>
+{{ end }}
 <section class="home-feed" aria-label="{{ i18n "publications" }}">
   {{ if $pubs }}
     <div class="publication-list">{{ range $paginator.Pages }}{{ partial "publication-card.html" . }}{{ end }}</div>
     {{ partial "pagination.html" . }}
   {{ else }}<p class="empty-state">{{ i18n "noPublications" }}</p>{{ end }}
 </section>
-{{ with partial "research-threads.html" .Site }}
-  <section class="prose home-threads">
-    <h2>{{ i18n "researchThreads" }}</h2>
-    <ul>
-      {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
-    </ul>
-  </section>
-{{ end }}
 {{ end }}
