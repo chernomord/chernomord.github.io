@@ -14,34 +14,38 @@ colors:
 typography:
   display:
     fontFamily: '"Rubik", sans-serif'
-    fontSize: "clamp(60px, 6.6vw, 96px)"
+    fontSize: "clamp(3.75rem, 6.6vw, 6rem)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-.04em"
   headline:
     fontFamily: '"Rubik", sans-serif'
-    fontSize: "clamp(36px, 4.5vw, 62px)"
+    fontSize: "clamp(2.25rem, 4.5vw, 3.875rem)"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-.035em"
   title:
     fontFamily: '"Rubik", sans-serif'
-    fontSize: "clamp(28px, 3vw, 42px)"
+    fontSize: "clamp(1.75rem, 3vw, 2.625rem)"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-.03em"
   body:
     fontFamily: '"PT Serif", Georgia, serif'
-    fontSize: "21px"
+    fontSize: "1.1875rem"
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.65
   summary:
     fontFamily: '"PT Serif", Georgia, serif'
-    fontSize: "21px"
+    fontSize: "1.1875rem"
     lineHeight: 1.5
+  code:
+    fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace'
+    fontSize: ".9375rem"
+    lineHeight: 1.6
   label:
     fontFamily: '"Rubik", sans-serif'
-    fontSize: "14px"
+    fontSize: ".875rem"
     lineHeight: 1.6
 spacing:
   small: "12px"
@@ -110,17 +114,17 @@ Rubik’s compact, substantial headings contrast with a more conversational seri
 - **Display:** the Knotra wordmark uses the display token; it scales down at the documented breakpoints.
 - **Headline:** article and page titles use the headline token.
 - **Title:** publication rows use the title token. The first homepage title is larger and heavier (clamp(36px, 4.2vw, 60px), weight 700, line height 1.07).
-- **Body:** prose uses the body token. Summaries use the summary token, capped at 65ch. Article introductions are larger (23px) with muted color.
+- **Body:** prose uses the body token. Summaries use the summary token, capped at 65ch. Article introductions are larger (1.3125rem / 21px at the default root) with muted color.
 - **Label:** dates and reading time use the label token. Navigation is 15px with line height 1.4; author attribution is 15px with line height 1.5 and weight 500.
 - **Internal headings:** Rubik at 32px, 26px and 22px; line height 1.25, with generous space before each section.
 
 ## Layout
 
-The shared container is at most 1180px wide with 2rem side clearance. Article and archive reading columns are capped at 760px. Article titles, introductions, attribution and prose share that alignment.
+The shared container is at most 1180px wide with 2rem side clearance. Articles are capped at `--reading-width: 44rem` (704px at the default root); archive columns use `--archive-width: 47.5rem` (760px). Article titles, introductions, attribution and prose share that alignment.
 
 The implemented desktop home is a top-aligned split composition: a sticky identity field at 34% (minimum 320px) beside the chronological feed, within a 1680px shell. The identity field fills at least the viewport height. Feed gutters scale from 28px to 64px. These are homepage patterns, not a universal page shell; inner pages use a compact masthead.
 
-At 1100px the identity share becomes 31% and surrounding spacing tightens. At 800px the split stacks, the identity becomes a compact header, and author details move into native disclosure. Shared side gutters become 20px; homepage gutters are 24px. Article body text becomes 19px at line height 1.65; publication summaries become 18px. At 440px typography and navigation gaps tighten again; homepage language links remain unbroken with no maximum character width. The article header is 38px below 800px and 34px below 440px.
+At 1100px the identity share becomes 31% and surrounding spacing tightens. At 800px the split stacks, the identity becomes a compact header, and author details move into native disclosure. Shared side gutters become 20px; homepage gutters are 24px. Article body text stays at 1.1875rem / 1.65; publication summaries become 1.125rem (18px at the default root). At 440px typography and navigation gaps tighten again; homepage language links remain unbroken with no maximum character width. The article header is 38px below 800px and 34px below 440px.
 
 Spacing uses repeated 12px, 16px, 20px, 24px and 32px steps alongside context-specific editorial margins. Do not impose a new global scale over the existing responsive values.
 
@@ -176,3 +180,16 @@ Links, buttons and summaries receive a 3px focus outline offset by 5px. Sidebar 
 ### Research thread navigation
 
 Published promoted threads appear in a compact surface-tone block before the home feed (up to three, with an index link when more exist). Each entry shows its computed published-note count. Linked publications identify their thread in previews and above the article title. After the article body, a separated navigation block links the thread and its other published notes, excluding the current note and preserving the collection order. These links use current-language relation metadata; unpublished or candidate threads do not gain navigation. The existing main-menu threshold remains unchanged.
+
+### Type roles and reading density (11 December 2026)
+
+All site font-size declarations use purpose-based custom properties in `assets/css/site.css`, except inline code's local `.88em` ratio. Fixed role sizes use rem; existing fluid display roles retain their vw interpolation with rem bounds. The browser root is left unset. Responsive role overrides live together in each breakpoint's `:root`.
+
+- `--text-body`: 1.1875rem, with `--leading-body: 1.65` and `--paragraph-gap: 1.25em`.
+- `--text-summary`: follows body on desktop, 1.125rem on mobile.
+- `--text-intro`: body + .125rem on desktop, 1.25rem on mobile.
+- Metadata, navigation, attribution, code, labels, headings and identity each have explicit roles. Their sizes do not scale from article body.
+- `--reading-width`: 44rem. Keep title, summary, attribution and body aligned within the same column.
+- Heading scale and font families retain the approved identity. The smallest homepage language link is now .75rem (12px at the default root), matching other mobile language links.
+
+The 19px body and 704px column replace the previous desktop 21px / 1.7 and 760px column. These pixel equivalents describe a 16px browser root, not a fixed root declaration.
