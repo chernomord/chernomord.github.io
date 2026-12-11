@@ -40,3 +40,8 @@
 
 - **P10. Кофеварка уже в расчёте?** Текст сгенерирован агентом и одобрен автором
   для публикации. [Пост в блоге](https://chernomord.github.io/ru/notes/coffee-maker-preview/).
+- **Когда продуктовое исследование начинает защищать статус-кво** и **Панельная
+  колонка началась со столешницы**. Русские версии подготовлены агентом как
+  переводы английских публикаций.
+  [Эссе](../content/ru/essays/product-research-protecting-status-quo.md) ·
+  [Заметка](../content/ru/notes/distributed-mode-loudspeaker-first-prototype.md).

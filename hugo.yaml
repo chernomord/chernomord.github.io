@@ -1,7 +1,7 @@
 baseURL: "https://blog.knotra.me/"
 title: "Knotra"
-defaultContentLanguage: en
-defaultContentLanguageInSubdir: false
+defaultContentLanguage: ru
+defaultContentLanguageInSubdir: true
 paginate: 10
 summaryLength: 24
 timeZone: Europe/Moscow
@@ -18,6 +18,22 @@ outputs:
   section: [HTML, RSS]
   taxonomy: [HTML, RSS]
   term: [HTML, RSS]
+
+outputFormats:
+  legacy:
+    baseName: index
+    mediaType: application/rss+xml
+    isPlainText: false
+    noUgly: true
+    root: true
+  legacy404:
+    baseName: 404
+    mediaType: text/html
+    isHTML: true
+    notAlternative: true
+    permalinkable: true
+    ugly: true
+    root: true
 
 markup:
   goldmark:
@@ -39,6 +55,11 @@ languages:
     weight: 1
     contentDir: content/en
     title: "Knotra"
+    outputs:
+      home: [HTML, RSS, legacy]
+      section: [HTML, RSS, legacy]
+      taxonomy: [HTML, RSS, legacy]
+      term: [HTML, RSS, legacy]
     params:
       description: "Notes on designing digital tools for complex rules and processes."
       author: "Slava Komarov"
@@ -48,6 +69,8 @@ languages:
     weight: 2
     contentDir: content/ru
     title: "Knotra"
+    outputs:
+      home: [HTML, RSS, legacy404]
     params:
       description: "Заметки о проектировании цифровых инструментов для сложных правил и процессов."
       author: "Слава Комаров"

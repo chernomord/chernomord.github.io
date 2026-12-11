@@ -1,6 +1,7 @@
 ---
 id: distributed-mode-sound-system
 translationKey: distributed-mode-sound-system
+aliases: [../../../projects/distributed-mode-sound-system/]
 title: "Distributed-mode sound system"
 blogKind: project
 date: 2026-08-17

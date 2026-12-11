@@ -1,6 +1,7 @@
 ---
 id: distributed-mode-loudspeaker-first-prototype
 translationKey: distributed-mode-loudspeaker-first-prototype
+aliases: [../../../notes/distributed-mode-loudspeaker-first-prototype/]
 title: "A distributed-mode loudspeaker from a tabletop accident"
 blogKind: note
 date: 2026-08-17

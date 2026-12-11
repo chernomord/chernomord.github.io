@@ -1,6 +1,7 @@
 ---
 id: product-research-protecting-status-quo
 translationKey: product-research-protecting-status-quo
+aliases: [../../../essays/product-research-protecting-status-quo/]
 title: "When Product Research Starts Protecting the Status Quo"
 blogKind: essay
 date: 2026-08-13

@@ -1,6 +1,7 @@
 ---
 title: About
 translationKey: about
+aliases: [../../about/]
 description: "I work across product problems, domain models, and interfaces to build tools for complex rules and processes."
 ---
 

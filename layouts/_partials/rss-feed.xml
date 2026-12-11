@@ -1,0 +1,26 @@
+{{- $page := .page -}}
+{{- $feed := $page.OutputFormats.Get .format -}}
+{{- $items := slice -}}
+{{- if $page.IsHome -}}
+  {{- $items = where $page.Site.RegularPages "Params.blogKind" "in" (slice "note" "essay" "case-study") -}}
+{{- else if eq $page.Kind "section" -}}
+  {{- $items = $page.RegularPages -}}
+  {{- if eq $page.Section "notes" -}}{{- $items = where $items "Params.blogKind" "note" -}}{{- end -}}
+  {{- if and (eq $page.Params.blogKind "research-thread") (eq $page.Params.state "promoted") -}}
+    {{- $items = slice -}}
+    {{- range partial "thread-notes.html" $page -}}
+      {{- $items = $items | append .page -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- $items = $page.Pages -}}
+{{- end -}}
+{{- $items = sort $items "Params.id" -}}{{- $items = sort $items "Date" "desc" -}}
+{{- $items = first 50 $items -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+  <title>{{ if $page.IsHome }}{{ $page.Site.Title }}{{ else }}{{ $page.Title }} · {{ $page.Site.Title }}{{ end }}</title>
+  <link>{{ ($page.OutputFormats.Get "html").Permalink }}</link><description>{{ $page.Description | default $page.Site.Params.description }}</description>
+  <language>{{ $page.Site.Language.Lang }}</language><atom:link href="{{ $feed.Permalink }}" rel="self" type="application/rss+xml" />
+  {{ range $items }}{{ $guid := .Permalink }}{{ with .Aliases }}{{ $legacyPath := strings.TrimSuffix "/" (strings.TrimPrefix "/" (index . 0)) }}{{ $guid = printf "%s%s/" $page.Site.BaseURL $legacyPath }}{{ end }}<item><title>{{ .Title }}</title><link>{{ .Permalink }}</link><guid>{{ $guid }}</guid><pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate><description>{{ .Summary | html }}</description></item>{{ end }}
+</channel></rss>
