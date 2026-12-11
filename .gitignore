@@ -1,5 +1,6 @@
 public/
 resources/
+node_modules/
 inbox/
 .obsidian
 .hugo_build.lock

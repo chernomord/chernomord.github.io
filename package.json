@@ -1,0 +1,12 @@
+{
+  "name": "chernomord-blog-build",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typograf": "node scripts/typograf-postprocess.mjs"
+  },
+  "devDependencies": {
+    "parse5": "8.1.1",
+    "typograf": "7.9.1"
+  }
+}
