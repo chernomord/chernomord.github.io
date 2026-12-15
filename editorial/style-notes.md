@@ -45,3 +45,7 @@
   переводы английских публикаций.
   [Эссе](../content/ru/essays/product-research-protecting-status-quo.md) ·
   [Заметка](../content/ru/notes/distributed-mode-loudspeaker-first-prototype.md).
+- **Your agent factory is architectural garbage**. Русская версия выросла из
+  черновика агента и отредактирована автором. Английская версия — перевод агента.
+  [Русская версия](../content/ru/notes/ai-agent-factory.md) ·
+  [Английская версия](../content/en/notes/ai-agent-factory.md).
