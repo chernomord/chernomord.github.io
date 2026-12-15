@@ -13,12 +13,16 @@ artifacts:
   - id: ai-agent-factory-correlated-errors
     kind: image
     src: /images/notes/ai-agent-factory/en-correlated-errors.webp
+    caption: >-
+      On one dataset, the models gave the same wrong answer 60% of the time when both got it wrong. [Kim et al., Correlated Errors in Large Language Models](https://proceedings.mlr.press/v267/kim25e.html).
   - id: ai-agent-factory-token-overhead
     kind: image
     src: /images/notes/ai-agent-factory/en-token-overhead.webp
+    caption: >-
+      In Anthropic's tests, multi-agent implementations typically used three to ten times as many tokens on comparable tasks. [Anthropic, Building multi-agent systems](https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them).
 ---
 
-AI-first! AI-native! A virtual office!
+AI-first! AI-native! A virtual office! Nonsense.
 
 You built a distributed system out of components that don't behave consistently, put them in charge of checking each other's work, and called the absence of outside oversight an engineering achievement.
 
@@ -35,8 +39,6 @@ The more unknowns in the problem, the more room there is for this bullshit.
 You put different jackets on the same statistics. Different weights don't make errors independent. A bunch of models agreeing doesn't prove the answer is right.
 
 ![On one dataset, the models gave the same wrong answer in 60% of cases where both got it wrong.](/images/notes/ai-agent-factory/en-correlated-errors.webp)
-
-*On one dataset, the models gave the same wrong answer 60% of the time when both got it wrong. [Kim et al., Correlated Errors in Large Language Models](https://proceedings.mlr.press/v267/kim25e.html).*
 
 In a mature system, implementation is relatively easy to automate. Someone has already worked out what counts as a correct implementation. In a new system, working that out is often most of the job.
 
@@ -55,8 +57,6 @@ Now look at the economics of this circus. Rebuilding context, summarizing it, co
 You managed to port the worst parts of corporate bureaucracy to compute infrastructure. Now every meeting is billed by the token.
 
 ![On comparable tasks, multi-agent implementations typically used three to ten times as many tokens as a single agent.](/images/notes/ai-agent-factory/en-token-overhead.webp)
-
-*In Anthropic's tests, multi-agent implementations typically used three to ten times as many tokens on comparable tasks. [Anthropic, Building multi-agent systems](https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them).*
 
 Autonomy is a property of the tool. Correctness is a system requirement. The economics have to justify using the tool in the first place.
 

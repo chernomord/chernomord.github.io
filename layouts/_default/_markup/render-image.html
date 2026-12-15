@@ -1,3 +1,18 @@
-{{ $src := .Destination }}{{ $alt := .PlainText }}{{ $caption := "" }}
-{{ range .Page.Params.artifacts }}{{ if eq .src $src }}{{ $caption = .caption }}{{ end }}{{ end }}
-<figure><a href="{{ $src | safeURL }}" target="_blank" rel="noopener"><img src="{{ $src | safeURL }}" alt="{{ $alt }}" loading="lazy"></a>{{ with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- $src := .Destination -}}
+{{- if .IsBlock -}}
+  <figure class="prose-figure">
+{{- end -}}
+<a href="{{ $src | safeURL }}" target="_blank" rel="noopener">
+  <img src="{{ $src | safeURL }}" alt="{{ .PlainText }}" loading="lazy">
+</a>
+{{- if .IsBlock -}}
+  {{- range .Page.Params.artifacts -}}
+    {{- if eq .src $src -}}
+      {{- with .caption -}}
+        <figcaption>{{ $.Page.RenderString . }}</figcaption>
+      {{- end -}}
+      {{- break -}}
+    {{- end -}}
+  {{- end -}}
+  </figure>
+{{- end -}}

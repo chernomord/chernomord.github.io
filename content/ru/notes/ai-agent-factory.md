@@ -1,7 +1,7 @@
 ---
 id: ai-agent-factory
 translationKey: ai-agent-factory
-title: "Your agent factory is architectural garbage"
+title: "Ваша AI software factory — архитектурный мусор"
 blogKind: note
 date: 2026-12-15
 draft: false
@@ -13,12 +13,16 @@ artifacts:
   - id: ai-agent-factory-correlated-errors
     kind: image
     src: /images/notes/ai-agent-factory/ru-correlated-errors.webp
+    caption: >-
+      В одном из наборов данных совпали 60% неверных ответов среди случаев, когда ошиблись обе модели. [Kim et al., Correlated Errors in Large Language Models](https://proceedings.mlr.press/v267/kim25e.html).
   - id: ai-agent-factory-token-overhead
     kind: image
     src: /images/notes/ai-agent-factory/ru-token-overhead.webp
+    caption: >-
+      В тестах Anthropic мультиагентные реализации обычно расходовали в 3–10 раз больше токенов на сопоставимых задачах. [Anthropic, Building multi-agent systems](https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them).
 ---
 
-AI first, AI native, виртуальный офис!
+AI first, AI native, виртуальный офис! Чушь.
 
 Вы построили распределённую систему из компонентов с неустойчивым поведением, поручили им контролировать друг друга и объявили отсутствие внешнего контроля инженерным достижением.
 
@@ -35,8 +39,6 @@ AI first, AI native, виртуальный офис!
 Вы переодели статистику в разные пиджаки. Различие весов не гарантирует независимости ошибок, а консенсус генераторов не является доказательством корректности.
 
 ![На одном наборе данных модели дали одинаковый неверный ответ в 60% случаев, когда ошиблись обе.](/images/notes/ai-agent-factory/ru-correlated-errors.webp)
-
-*В одном из наборов данных совпали 60% неверных ответов среди случаев, когда ошиблись обе модели. [Kim et al., Correlated Errors in Large Language Models](https://proceedings.mlr.press/v267/kim25e.html).*
 
 В зрелой системе автоматизировать реализацию относительно просто: кто-то до вас уже определил, что считается корректной реализацией. В новой системе определение этого зачастую и есть основная работа.
 
@@ -55,8 +57,6 @@ AI first, AI native, виртуальный офис!
 Вам удалось перенести худшие свойства корпоративной бюрократии в вычислительную инфраструктуру. Только теперь каждое совещание тарифицируется по токенам.
 
 ![На сопоставимых задачах мультиагентные реализации обычно расходовали в 3–10 раз больше токенов, чем один агент.](/images/notes/ai-agent-factory/ru-token-overhead.webp)
-
-*В тестах Anthropic мультиагентные реализации обычно расходовали в 3–10 раз больше токенов на сопоставимых задачах. [Anthropic, Building multi-agent systems](https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them).*
 
 Автономность — свойство инструмента. Корректность — требование к системе. Экономическая эффективность — основание для её применения.
 
