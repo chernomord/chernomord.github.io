@@ -157,6 +157,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .prose blockquote > :last-child { margin-bottom: 0; }
 .prose img, .artifact-figure img { max-width: 100%; height: auto; display: block; }
 .prose figure, .cover-figure, .artifact-figure { margin: 30px 0 36px; }
+.prose-figure > a { display: block; }
+.prose-figure img { width: 100%; }
+.prose-figure figcaption { margin-top: 8px; text-wrap: pretty; }
 .cover-image { display: block; max-width: 100%; width: auto; max-height: 360px; height: auto; }
 figcaption { font-family: var(--font-ui); font-size: var(--text-meta); line-height: var(--leading-label); color: var(--muted); margin-top: 12px; }
 .prose table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-family: var(--font-ui); font-size: var(--text-label); line-height: var(--leading-label); font-variant-numeric: tabular-nums; }
