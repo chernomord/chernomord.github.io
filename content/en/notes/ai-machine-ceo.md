@@ -1,14 +1,16 @@
 ---
 id: ai-machine-ceo
 translationKey: ai-machine-ceo
-title: "Mr. Hog fired his CEO"
+title: An AI bro fired his CEO
 blogKind: note
 date: 2026-12-21
 draft: false
-summary: "Mr. Hog wants to save some money on a CEO."
+summary: An AI bro tries to save some money on governance.
 projects: []
-threads: [ai-knowledge-work]
-tags: [ai]
+threads:
+  - ai-knowledge-work
+tags:
+  - ai
 artifacts: []
 ---
 
