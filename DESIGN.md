@@ -124,7 +124,7 @@ The shared container is at most 1180px wide with 2rem side clearance. Articles a
 
 The implemented desktop home is a top-aligned split composition: a sticky identity field at 34% (minimum 320px) beside the chronological feed, within a 1680px shell. The identity field fills at least the viewport height. Feed gutters scale from 28px to 64px. These are homepage patterns, not a universal page shell; inner pages use a compact masthead.
 
-At 1100px the identity share becomes 31% and surrounding spacing tightens. At 800px the split stacks, the identity becomes a compact header, and author details move into native disclosure. Shared side gutters become 20px; homepage gutters are 24px. Article body text stays at 1.1875rem / 1.65; publication summaries become 1.125rem (18px at the default root). At 440px typography and navigation gaps tighten again; homepage language links remain unbroken with no maximum character width. The article header is 38px below 800px and 34px below 440px.
+At 1100px the identity share becomes 31% and surrounding spacing tightens. At 800px the split stacks, and the compact identity header displays the author, a short introduction, and links to selected texts. Shared side gutters become 20px, with 24px on the homepage. Article body text stays at 1.1875rem / 1.65. Publication summaries become 1.125rem (18px at the default root). At 440px typography and navigation gaps tighten again, and homepage language links can use their full width on a single line. The article header is 38px below 800px and 34px below 440px.
 
 Spacing uses repeated 12px, 16px, 20px, 24px and 32px steps alongside context-specific editorial margins. Do not impose a new global scale over the existing responsive values.
 
@@ -140,7 +140,7 @@ Editorial blocks and images have square corners. Publication rows are open text 
 
 ### Identity and masthead
 
-The homepage wordmark is lime on eggplant, with lavender supporting text. The inner-page masthead uses a compact Rubik wordmark in the current text color. Author attribution retains a distinct role from the site name. Mobile author details use a native disclosure and remain keyboard operable.
+The homepage wordmark is lime on eggplant, with lavender supporting text. The inner-page masthead uses a compact Rubik wordmark in the current text color. The author introduction leads directly into a short list of underlined links.
 
 ### Navigation
 

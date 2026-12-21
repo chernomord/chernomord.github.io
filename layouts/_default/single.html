@@ -1,11 +1,11 @@
 {{ define "main" }}
 <article class="article">
   <header class="article-header">
-    {{ partial "publication-threads.html" . }}
     <h1>{{ .Title }}</h1>
     {{ with .RawSummary }}<p class="article-summary">{{ . }}</p>{{ end }}
     {{ if .Params.blogKind }}<p class="article-author">{{ .Params.author | default .Site.Params.author }}</p>{{ end }}
     {{ if .Date }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>{{ if gt .ReadingTime 0 }}<span> · {{ i18n "readingTime" .ReadingTime }}</span>{{ end }}</p>{{ end }}
+    {{ partial "publication-threads.html" . }}
   </header>
   {{ with .Params.cover }}{{ $src := .image }}{{ $alt := .alt | default $.Title }}{{ $artifact := false }}{{ range $.Params.artifacts }}{{ if eq .src $src }}{{ $artifact = . }}{{ end }}{{ end }}
   <figure class="cover-figure"><a href="{{ $src | relURL }}" target="_blank" rel="noopener"><img class="cover-image" src="{{ $src | relURL }}" alt="{{ $alt }}"></a>{{ with $artifact.caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}

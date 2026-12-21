@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article class="article about">
+  <header class="article-header about-header">
+    <h1>{{ .Title }}</h1>
+    <p class="article-author">{{ .Site.Params.author }}</p>
+  </header>
+  <div class="prose">{{ .Content }}</div>
+</article>
+{{ end }}
