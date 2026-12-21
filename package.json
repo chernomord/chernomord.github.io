@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typograf": "node scripts/typograf-postprocess.mjs"
+    "typograf": "node scripts/typograf-postprocess.mjs",
+    "publish": "sh scripts/deploy-gh-pages.sh"
   },
   "devDependencies": {
     "parse5": "8.1.1",

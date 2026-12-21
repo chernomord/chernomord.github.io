@@ -5,8 +5,9 @@ help:
 	@printf '%s\n' 'make preview         Build with Typograf and serve the generated site on port 1313'
 	@printf '%s\n' 'make build           Build the production site into public/'
 	@printf '%s\n' 'make verify          Build with deprecation warnings visible'
-	@printf '%s\n' 'make deploy-dry-run  Compare a fresh build with origin/gh-pages'
-	@printf '%s\n' 'make deploy          Build and publish the current origin/master to gh-pages'
+	@printf '%s\n' 'make deploy-dry-run  Compare a committed local build with origin/gh-pages'
+	@printf '%s\n' 'make deploy          Build committed master and push master and gh-pages'
+	@printf '%s\n' 'npm run publish -- <files>  Commit selected files, build, and publish'
 
 run:
 	hugo server
