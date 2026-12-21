@@ -49,3 +49,5 @@
   черновика агента и отредактирована автором. Английская версия — перевод агента.
   [Русская версия](../content/ru/notes/ai-agent-factory.md) ·
   [Английская версия](../content/en/notes/ai-agent-factory.md).
+- **Mr. Hog fired his CEO**. Английская версия — перевод агента.
+  [Английская публикация](../content/en/notes/ai-machine-ceo.md).
